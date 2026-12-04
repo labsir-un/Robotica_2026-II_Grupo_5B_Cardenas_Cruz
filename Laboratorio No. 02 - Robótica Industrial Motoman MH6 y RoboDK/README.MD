@@ -26,7 +26,7 @@
 6. [Trayectoria polar, nombres y programación en Python](#6-trayectoria-polar-nombres-y-programación-en-python)
 7. [Resultados, evidencias y video demostrativo](#7-resultados-evidencias-y-video-demostrativo)
 8. [Aprendizajes, dificultades y conclusiones](#8-aprendizajes-dificultades-y-conclusiones)
-9. [Referencias](#9-referencias)
+9. [Referencias](#-referencias)
 
 ---
 
@@ -48,10 +48,11 @@ El desarrollo integra tres ejes complementarios: la operación manual desde el *
 
 ```text
 Laboratorio No. 02 - Robótica Industrial Motoman MH6 y RoboDK/
-├── README.MD                 # Informe y documentación principal de la práctica
-├── Python/                   # Scripts de control en Python (RoboDK API)
-│   └── Lab02_Kennet_Ariel.py # Trayectoria polar y trazado de nombres
-└── Resultados/               # Evidencias del Teach Pendant DX100, celda, GeoGebra y RoboDK
+├── README.MD                           # Informe y documentación principal de la práctica
+├── Laboratorio_02_Eq5B_Ariel_Kennet    # Archivo de RoboDK
+├── Python/                             # Scripts de control en Python (RoboDK API)
+│   └── Lab02_Kennet_Ariel.py           # Trayectoria polar y trazado de nombres
+└── Resultados/                         # Evidencias del Teach Pendant DX100, celda, GeoGebra y RoboDK
     ├── home1_work_home_dx100.jpg
     ├── home2_second_home_dx100.jpg
     ├── teach_pendant_dx100.jpg
@@ -314,7 +315,7 @@ t_h = RDK.Item("Target Home", ITEM_TYPE_TARGET)
 robot.setPoseFrame(frame)
 robot.setPoseTool(robot.PoseTool())
 robot.setSpeed(300)
-robot.setRounding(5)
+robot.setRounding(3)
 
 num_points = 220
 A = 250
@@ -380,21 +381,21 @@ robot.MoveJ(t_h)
 
 ### 7.2 Video demostrativo (YouTube — Canal oficial LabSIR)
 
-A continuación se presenta el registro audiovisual de la simulación en RoboDK y la ejecución física en el robot real (incluyendo la introducción oficial del Laboratorio LabSIR):
+A continuación se presenta el registro audiovisual de la simulación en RoboDK y la ejecución física de la rutina en el manipulador.
 
 - **Título:** `Laboratorio 02: Simulación y Operación del Manipulador Motoman MH6 | Equipo 5B | 2026-II`
 - **Contenido abarcado:**
   - Validación matemática de la trayectoria polar en GeoGebra.
-  - Configuración del sistema de referencia (Frame), herramienta y simulación de trayectoria en RoboDK.
+  - Ejecución del script y vista simulación de trayectoria en RoboDK.
   - Ejecución física en tiempo real de la trayectoria polar sobre el plano de trabajo.
-  - Trazado de los nombres de los integrantes (**KENNET** y **ARIEL**) mediante líneas e interpolaciones.
+  - Trazado de los nombres de los integrantes (**KENNET** y **ARIEL**).
 
 <div align="center">
 
 [![Video Demostrativo Lab 2 - Motoman MH6 UNAL](https://img.youtube.com/vi/m2J7S0i4Yzc/maxresdefault.jpg)](https://www.youtube.com/watch?v=m2J7S0i4Yzc)
 
 *Haz clic en la imagen superior para reproducir el video en YouTube*  
-**Enlace directo:** [https://www.youtube.com/watch?v=m2J7S0i4Yzc](https://www.youtube.com/watch?v=m2J7S0i4Yzc)
+**Enlace:** [https://www.youtube.com/watch?v=m2J7S0i4Yzc](https://www.youtube.com/watch?v=m2J7S0i4Yzc)
 
 </div>
 
@@ -422,7 +423,7 @@ A continuación se presenta el registro audiovisual de la simulación en RoboDK 
 
 ---
 
-## 9. Referencias
+## Referencias
 - Universidad Nacional de Colombia — Curso de Robótica (2026). *Guía Laboratorio No. 02 — Robótica Industrial: Análisis y Operación del Manipulador Motoman MH6*.
 - Ramírez, R. E., & Cárdenas, P. F. *Programación y Operación Básica — Teach Pendant DX100, Manipulador Motoman MH6*. Departamento de Ingeniería Mecánica y Mecatrónica, Universidad Nacional de Colombia.
 - Yaskawa Motoman. *Referencia básica de programación y operación — Controlador DX100 / Manipulador Motoman MH6* (manual técnico de referencia).
