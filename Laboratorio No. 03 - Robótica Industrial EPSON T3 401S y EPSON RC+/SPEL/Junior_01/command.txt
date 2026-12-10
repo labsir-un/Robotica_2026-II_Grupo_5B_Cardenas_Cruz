@@ -1,0 +1,17 @@
+Tool 0
+> Print CZ(Here), CZ(P0)
+ -77.8 -150
+> Tool 1
+> Print CZ(Here), CZ(P0)
+ -115 -150
+> Print Pallet(1, 1)
+ X: -100.000 Y:  200.000 Z: -150.000 U:   50.000 V:    0.000 W:    0.000 /L /0
+> Print Pallet(1, 6)
+ X:  100.000 Y:  200.000 Z: -150.000 U:   50.000 V:    0.000 W:    0.000 /L /0
+> Print Pallet(1, 30)
+ X:  100.000 Y:  300.000 Z: -150.000 U:   50.000 V:    0.000 W:    0.000 /L /0
+> Print Pallet(1, 30
+!!Error: 3201, Se esperaba ','.
+> Print Pallet(1, 30)
+ X:  140.000 Y:  392.000 Z: -150.000 U:   50.000 V:    0.000 W:    0.000 /L /0
+> 

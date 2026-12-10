@@ -1,0 +1,85 @@
+ENVT0100,LM:2026/12/04 16:26:18:601,DS:0000001063,CS:27154,MA:8C-8C-AA-F8-16-04,EI:           
+sVersion="2.0.0"
+bDisplayR=False
+bDisplayS=False
+bDisplayT=False
+nNumberOfJoints=4
+nNumberOfPoints=3
+Point1 {
+	nNumber=0
+	sLabel="Origen"
+	sDescription=""
+	nUndefined=448
+	rX=-100
+	rY=200
+	rZ=-150
+	rU=50
+	rV=0
+	rW=0
+	rR=0
+	rS=0
+	rT=0
+	nLocal=0
+	nHand=2
+	nElbow=1
+	nWrist=1
+	nJ1Flag=0
+	nJ2Flag=0
+	nJ4Flag=0
+	nJ6Flag=0
+	rJ1Angle=0
+	rJ4Angle=0
+	bSimVisible=False
+}
+Point2 {
+	nNumber=1
+	sLabel="PointX"
+	sDescription=""
+	nUndefined=448
+	rX=140
+	rY=200
+	rZ=-150
+	rU=50
+	rV=0
+	rW=0
+	rR=0
+	rS=0
+	rT=0
+	nLocal=0
+	nHand=2
+	nElbow=1
+	nWrist=1
+	nJ1Flag=0
+	nJ2Flag=0
+	nJ4Flag=0
+	nJ6Flag=0
+	rJ1Angle=0
+	rJ4Angle=0
+	bSimVisible=False
+}
+Point3 {
+	nNumber=2
+	sLabel="PointY"
+	sDescription=""
+	nUndefined=448
+	rX=-100
+	rY=392
+	rZ=-150
+	rU=50
+	rV=0
+	rW=0
+	rR=0
+	rS=0
+	rT=0
+	nLocal=0
+	nHand=2
+	nElbow=1
+	nWrist=1
+	nJ1Flag=0
+	nJ2Flag=0
+	nJ4Flag=0
+	nJ6Flag=0
+	rJ1Angle=0
+	rJ4Angle=0
+	bSimVisible=False
+}
