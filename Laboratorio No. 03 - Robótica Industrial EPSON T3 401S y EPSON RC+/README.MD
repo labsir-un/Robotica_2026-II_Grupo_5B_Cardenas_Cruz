@@ -311,31 +311,18 @@ Fend
   <img src="./Resultados/simulacion_epson_rc.png" alt="Simulación 3D en EPSON RC+" width="520"><br>
   <em>Figura 8.4: Simulación 3D de la rutina de doble caballo alternado en EPSON RC+.</em>
 </div><br>
--->
 
-<!-- TODO (Compañero/IA): Reemplazar VIDEO_ID_1 y VIDEO_ID_2 con los enlaces reales de YouTube (ambos con intro oficial LabSIR) y descomentar:
-### 8.2 Videos demostrativos (Intro oficial LabSIR)
+### 8.2 Video demostrativo
 
-#### Video 1 — Simulación en EPSON RC+ y ejecución física en EPSON T3-401S
+La simulación en **EPSON RC+** y la implementación física en el manipulador **EPSON T3-401S** en LabSIR se encuentra disponibles en la siguiente carpeta de Google Drive:
+
 <div align="center">
 
-[![Video Simulación y Ejecución Lab 3 - EPSON T3-401S](https://img.youtube.com/vi/VIDEO_ID_1/maxresdefault.jpg)](https://www.youtube.com/watch?v=VIDEO_ID_1)
+[![Ver Video en Google Drive](https://img.shields.io/badge/Google%20Drive-Simulaci%C3%B3n%20e%20Implementaci%C3%B3n%20(LabSIR)-4285F4?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/drive/folders/1U1MdCN_DyDhPYjC-zUCOs52q3q71DhFl?usp=sharing)
 
-*Haz clic en la imagen para ver en YouTube* · [https://www.youtube.com/watch?v=VIDEO_ID_1](https://www.youtube.com/watch?v=VIDEO_ID_1)
-
-</div>
-
-#### Video 2 — Demostración del gripper neumático levantando un huevo
-<div align="center">
-
-[![Video Gripper Neumático Lab 3 - EPSON T3-401S](https://img.youtube.com/vi/VIDEO_ID_2/maxresdefault.jpg)](https://www.youtube.com/watch?v=VIDEO_ID_2)
-
-*Haz clic en la imagen para ver en YouTube* · [https://www.youtube.com/watch?v=VIDEO_ID_2](https://www.youtube.com/watch?v=VIDEO_ID_2)
+🔗 **[Abrir carpeta de video (Simulación en EPSON RC+ e implementación en laboratorio)](https://drive.google.com/drive/folders/1U1MdCN_DyDhPYjC-zUCOs52q3q71DhFl?usp=sharing)**
 
 </div>
--->
-
----
 
 ## 9. Aprendizajes, dificultades y conclusiones
 
