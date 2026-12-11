@@ -306,9 +306,8 @@ Fend
   <em>Figura 8.3: Gabinete de mando y seguridad de la celda en LabSIR (seccionador, pilotos SCARA/SERVO y cableado E/S).</em>
 </div><br>
 
-<!-- TODO (Compañero/IA): Subir captura de simulación 3D en Resultados/simulacion_epson_rc.png y descomentar:
 <div align="center">
-  <img src="./Resultados/simulacion_epson_rc.png" alt="Simulación 3D en EPSON RC+" width="520"><br>
+  <img src="./Resultados/simulacion.png" alt="Simulación 3D en EPSON RC+" width="520"><br>
   <em>Figura 8.4: Simulación 3D de la rutina de doble caballo alternado en EPSON RC+.</em>
 </div><br>
 
