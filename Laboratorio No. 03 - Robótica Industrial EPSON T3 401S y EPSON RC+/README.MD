@@ -225,12 +225,11 @@ La cubeta de **30 posiciones (`6×5`)** se define mediante `Pallet 1, P0, P1, P2
 > [!NOTE]
 > **Calibración en planta:** `P0`, `P1` y `P2` son referencias base que no permanecen fijas de forma absoluta; en el laboratorio se recalibran `Home` y estas tres esquinas sobre la cubeta física con `Jog & Teach`. Al conservarse constantes las distancias relativas (`48 mm × 48 mm`), `Pallet 1` recalcula automáticamente las 30 posiciones dentro del espacio de trabajo efectivo.
 
-<!-- TODO (Compañero/IA): Subir el plano de planta acotado en Planos/plano_planta_cubeta.png y descomentar:
-<div align="center">
-  <img src="./Planos/plano_planta_cubeta.png" alt="Plano de planta de la estación EPSON T3-401S y cubeta 6x5" width="540"><br>
-  <em>Figura 7.1: Plano de planta de la estación de trabajo, ubicación de la cubeta 6×5 y posiciones iniciales de ambos huevos.</em>
-</div><br>
--->
+### Plano de planta de la estación
+
+El plano de planta y distribución espacial del **EPSON T3-401S** frente a la cubeta `6×5` (con cotas generales en milímetros) corresponde al siguiente esquema técnico ([`Planos/Plano_planta.pdf`](./Planos/Plano_planta.pdf)):
+
+
 
 ### 7.2 Rutina alternada con patrón de caballo de ajedrez
 
