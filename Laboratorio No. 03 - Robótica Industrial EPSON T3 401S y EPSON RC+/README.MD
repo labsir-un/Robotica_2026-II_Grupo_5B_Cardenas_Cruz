@@ -229,6 +229,11 @@ La cubeta de **30 posiciones (`6×5`)** se define mediante `Pallet 1, P0, P1, P2
 
 El plano de planta y distribución espacial del **EPSON T3-401S** frente a la cubeta `6×5` (con cotas generales en milímetros) corresponde al siguiente esquema técnico ([`Planos/Plano_planta.pdf`](./Planos/Plano_planta.pdf)):
 
+<div align="center">
+  <img src="./Planos/Plano_planta.jpg" alt="Plano de planta de la estación EPSON T3-401S y cubeta 6x5" width="540"><br>
+  <em>Figura 7.1: Plano de planta y vista lateral acotada del manipulador EPSON T3-401S y la cubeta de 30 posiciones.</em>
+</div><br>
+
 
 
 ### 7.2 Rutina alternada con patrón de caballo de ajedrez
