@@ -313,15 +313,12 @@ Fend
 
 ### 8.2 Video demostrativo
 
-La simulación en **EPSON RC+** y la implementación física en el manipulador **EPSON T3-401S** en LabSIR se encuentra disponibles en la siguiente carpeta de Google Drive:
+Video del Laboratorio 03 disponible en YouTube: [Laboratorio 03: Simulación y Operación del Manipulador EPSON T3-401S | Equipo 5B | 2026-II](http://www.youtube.com/watch?v=1rk878AiWGs)
 
-<div align="center">
-
-[![Ver Video en Google Drive](https://img.shields.io/badge/Google%20Drive-Simulaci%C3%B3n%20e%20Implementaci%C3%B3n%20(LabSIR)-4285F4?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/drive/folders/1U1MdCN_DyDhPYjC-zUCOs52q3q71DhFl?usp=sharing)
-
-🔗 **[Abrir carpeta de video (Simulación en EPSON RC+ e implementación en laboratorio)](https://drive.google.com/drive/folders/1U1MdCN_DyDhPYjC-zUCOs52q3q71DhFl?usp=sharing)**
-
-</div>
+Incluye:
+- Código y simulación de la rutina en EPSON RC+ 7.0.
+- Recorrido alternado de dos huevos con patrón de caballo en la cubeta de 6x5.
+- Implementación física en el EPSON T3-401S usando el gripper neumático por vacío.
 
 ## 9. Aprendizajes, dificultades y conclusiones
 
