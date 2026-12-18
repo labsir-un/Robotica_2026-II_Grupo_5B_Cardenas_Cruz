@@ -261,17 +261,8 @@ Para sincronizar la coreografía sobre **Opción 1 — *Chipi Chipi Chapa Chapa*
 - [x] Código fuente limpio sin carpetas `build/`, `install/` ni `log/`
 - [x] Plano de planta (`Plano_Lab5/PincherX-100.jpg` y `diagrama_dh_dimensiones.png`)
 - [x] Gráficas en simulación (calibración, interpolación, trayectoria sinusoidal, trazado de figuras y coreografía)
-- [ ] Video de presentación y demostración de actividades (con intro oficial LabSIR)
-- [ ] Video completo de la coreografía robótica ($\ge 45\text{ s}$, con audio sincronizado e intro oficial LabSIR)
 
-### 9.2 Videos demostrativos (Intro oficial LabSIR)
-- **Intro oficial LabSIR:** `https://drive.google.com/file/d/1wSxw7m7n5hXOtkc8C0H0lLAxTx3BqQSe/view?usp=sharing`  
-*(Los archivos `.mp4` se alojan externamente en YouTube/Drive debido al límite de tamaño de archivo en GitHub).*
-
-<!-- Reemplazar VIDEO_ID_LAB5_PRES y VIDEO_ID_LAB5_DEMO con los enlaces finales de YouTube/Drive y descomentar:
-- **Video 1 — Presentación técnica (10 diapositivas):** https://www.youtube.com/watch?v=VIDEO_ID_LAB5_PRES
-- **Video 2 — Demostración en RViz2 (Act. 4, 7–8, 13–14 y Coreografía 62 s):** https://www.youtube.com/watch?v=VIDEO_ID_LAB5_DEMO
--->
+https://youtu.be/uOB1kCYwi7M
 
 ---
 
