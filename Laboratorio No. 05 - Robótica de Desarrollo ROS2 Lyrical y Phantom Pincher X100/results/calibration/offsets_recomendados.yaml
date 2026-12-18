@@ -1,0 +1,13 @@
+motor_model: ax12a
+home_positions:
+- 512
+- 512
+- 512
+- 512
+- 512
+offsets_deg:
+  waist: 0.0
+  shoulder: -0.032
+  elbow: 0.0
+  wrist: 0.0
+  gripper: -0.0

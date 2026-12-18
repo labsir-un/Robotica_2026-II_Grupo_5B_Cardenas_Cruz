@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<robot name="phantomx_pincher" xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:arg name="robot_variant" default="bioloid"/>
+  <xacro:arg name="use_meshes" default="true"/>
+  <xacro:arg name="show_kit" default="true"/>
+
+  <xacro:include filename="$(find pincher_description)/urdf/phantomx_pincher.urdf.xacro"/>
+  <xacro:include filename="$(find pincher_description)/urdf/px100.urdf.xacro"/>
+
+  <xacro:if value="${'$(arg robot_variant)' == 'px100'}">
+    <xacro:px100_pincher_robot use_meshes="$(arg use_meshes)"/>
+  </xacro:if>
+  <xacro:unless value="${'$(arg robot_variant)' == 'px100'}">
+    <xacro:bioloid_pincher_robot show_kit="$(arg show_kit)"/>
+  </xacro:unless>
+</robot>

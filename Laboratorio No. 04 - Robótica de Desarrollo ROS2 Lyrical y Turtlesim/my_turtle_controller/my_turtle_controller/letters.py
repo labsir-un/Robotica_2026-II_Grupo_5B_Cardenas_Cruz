@@ -10,7 +10,6 @@ se desplaza al inicio del siguiente trazo y vuelve a bajar el lápiz (off=0).
 
 Iniciales del Grupo 5B (Robótica 2026-II):
   - Ariel Giovanni Cárdenas Santisteban -> A, G, C, S
-  - Kennet Jared Cruz Machuca           -> K, J, C, M
 """
 
 from typing import Dict, List, Tuple
@@ -50,7 +49,7 @@ def _build_letter_G() -> List[Stroke]:
 
 
 def _build_letter_C() -> List[Stroke]:
-    """Trazo de la letra C (Cárdenas / Cruz): arco abierto hacia la derecha."""
+    """Trazo de la letra C (Cárdenas): arco abierto hacia la derecha."""
     return [
         [
             (1.0, 0.85),
@@ -86,7 +85,7 @@ def _build_letter_S() -> List[Stroke]:
 
 
 def _build_letter_K() -> List[Stroke]:
-    """Trazo de la letra K (Kennet): asta vertical y dos diagonales."""
+    """Trazo de la letra K: asta vertical y dos diagonales."""
     return [
         [(0.0, 0.0), (0.0, 1.0)],
         [(0.95, 1.0), (0.0, 0.5), (1.0, 0.0)],
@@ -102,7 +101,7 @@ def _build_letter_J() -> List[Stroke]:
 
 
 def _build_letter_M() -> List[Stroke]:
-    """Trazo de la letra M (Machuca): polilínea continua de cuatro segmentos."""
+    """Trazo de la letra M: polilínea continua de cuatro segmentos."""
     return [
         [(0.0, 0.0), (0.0, 1.0), (0.5, 0.45), (1.0, 1.0), (1.0, 0.0)],
     ]

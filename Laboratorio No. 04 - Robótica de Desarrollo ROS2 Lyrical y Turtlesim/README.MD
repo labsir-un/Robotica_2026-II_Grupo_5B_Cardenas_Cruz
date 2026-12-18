@@ -276,6 +276,8 @@ flowchart TD
 
 - **Presentación en Canva (10 diapositivas con notas del presentador):** [Ver presentación en Canva](https://www.canva.com/d/SrwB4iKSBTR25tX)
 
+### 9.1 Evidencias gráficas
+
 Todas las capturas de simulación, inspección CLI y `rqt_graph` fueron generadas en **ROS 2 Lyrical Luth** y almacenadas en `./Resultados/`:
 
 - [x] `./Resultados/control_manual.png` — Movimiento manual con flechas (`↑, ↓, ←, →`) y control de lápiz (`p`).
@@ -294,6 +296,15 @@ Todas las capturas de simulación, inspección CLI y `rqt_graph` fueron generada
 - **Video 1 — Presentación técnica (10 diapositivas):** https://www.youtube.com/watch?v=VIDEO_ID_LAB4_PRES
 - **Video 2 — Demostración en vivo sobre Turtlesim + `rqt_graph`:** https://www.youtube.com/watch?v=VIDEO_ID_LAB4_DEMO
 -->
+
+### 9.2 Video explicativo
+
+- **Estado:** *pendiente enlazar URL de YouTube/Drive tras subir el video.* <!-- PEGAR AQUÍ EL ENLACE DE YOUTUBE -->
+
+Incluye:
+- Entorno en **ROS 2 Lyrical Luth** y decisiones técnicas (`turtlesim_msgs`, CycloneDDS y máquina de estados a 50 Hz).
+- Demostración en vivo del control manual por teclado (sin `turtle_teleop_key`), figuras (`s`, `t`), evasión de bordes (`a`), letras personalizadas (`A, G, C, S`) y esquema líder-seguidor (`turtle1` / `turtle2`).
+- Inspección de la arquitectura ROS 2 mediante CLI (`ros2 node/topic/service`) y `rqt_graph`.
 
 ---
 

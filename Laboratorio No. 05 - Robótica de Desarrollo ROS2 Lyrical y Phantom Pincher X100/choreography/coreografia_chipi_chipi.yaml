@@ -1,0 +1,1285 @@
+title: Cancion Robotica — Chipi Chipi Chapa Chapa (Grupo 5B)
+song_option: 1
+youtube_url: https://www.youtube.com/watch?v=a-utnfedCDE
+bpm: 147.7
+audio_file: CancionRob_tica.mp3
+rate_hz: 50
+keyframes:
+- t: 0.0
+  section: Inicio seguro (HOME)
+  interp: hold
+  joints:
+    waist: 0.0
+    shoulder: 0.0
+    elbow: 0.0
+    wrist: 0.0
+    gripper: 0.0
+- t: 0.49
+  section: Sonido 1 (pu-pu-puru) — Brazo y pinza arriba
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 35.0
+- t: 0.9
+  section: Sonido 1 (pu-pu-puru) — Brazo y pinza abajo
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -30.0
+- t: 1.3
+  section: Sonido 1 (pu-pu-puru) — Brazo y pinza arriba
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 35.0
+- t: 1.71
+  section: Sonido 1 (pu-pu-puru) — Brazo y pinza abajo
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -30.0
+- t: 2.12
+  section: Sonido 1 (pu-pu-puru) — Brazo y pinza arriba
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 35.0
+- t: 2.53
+  section: Sonido 1 (pu-pu-puru) — Brazo y pinza abajo
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -30.0
+- t: 2.93
+  section: Sonido 1 (pu-pu-puru) — Brazo y pinza arriba
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 35.0
+- t: 3.34
+  section: Sonido 1 (pu-pu-puru) — Brazo y pinza abajo
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -30.0
+- t: 3.74
+  section: Sonido 1 (pu-pu-puru) — Brazo y pinza arriba
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 35.0
+- t: 4.15
+  section: Sonido 1 (pu-pu-puru) — Brazo y pinza abajo
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -30.0
+- t: 4.55
+  section: Sonido 1 (pu-pu-puru) — Brazo y pinza arriba
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 35.0
+- t: 4.96
+  section: Sonido 1 (pu-pu-puru) — Brazo y pinza abajo
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -30.0
+- t: 5.37
+  section: Sonido 1 (pu-pu-puru) — Brazo y pinza arriba
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 35.0
+- t: 5.78
+  section: Sonido 1 (pu-pu-puru) — Brazo y pinza abajo
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -30.0
+- t: 6.18
+  section: Sonido 1 — Preparacion entrada beat
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 35.0
+- t: 6.58
+  section: Movimiento Y — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: 38.9
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 35.0
+- t: 6.99
+  section: Movimiento Y — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: 55.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -30.0
+- t: 7.39
+  section: Movimiento Y — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: 38.9
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 35.0
+- t: 7.8
+  section: Movimiento Y — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -30.0
+- t: 8.21
+  section: Movimiento Y — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: -38.9
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 35.0
+- t: 8.62
+  section: Movimiento Y — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: -55.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -30.0
+- t: 9.02
+  section: Movimiento Y — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: -38.9
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 35.0
+- t: 9.43
+  section: Movimiento Y — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: -0.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -30.0
+- t: 9.83
+  section: Movimiento Y — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: 38.9
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 35.0
+- t: 10.24
+  section: Movimiento Y — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: 55.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -30.0
+- t: 10.64
+  section: Movimiento Y — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: 38.9
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 35.0
+- t: 11.05
+  section: Movimiento Y — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -30.0
+- t: 11.46
+  section: Movimiento Y — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: -38.9
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 35.0
+- t: 11.87
+  section: Movimiento Y — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: -55.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -30.0
+- t: 12.27
+  section: Movimiento Y — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: -38.9
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 35.0
+- t: 12.68
+  section: Movimiento Y — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: -0.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -30.0
+- t: 13.08
+  section: Movimiento Y — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: 38.9
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 35.0
+- t: 13.49
+  section: Movimiento Y — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: 55.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -30.0
+- t: 13.89
+  section: Movimiento Y — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: 38.9
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 35.0
+- t: 14.3
+  section: Movimiento Y — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -30.0
+- t: 14.71
+  section: Movimiento Y — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: -38.9
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 35.0
+- t: 15.12
+  section: Movimiento Y — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: -55.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -30.0
+- t: 15.52
+  section: Movimiento Y — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: -38.9
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 35.0
+- t: 15.93
+  section: Movimiento Y — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: -0.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -30.0
+- t: 16.33
+  section: Movimiento Y — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: 38.9
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 35.0
+- t: 16.74
+  section: Movimiento Y — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: 55.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -30.0
+- t: 17.14
+  section: Movimiento Y — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: 38.9
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 35.0
+- t: 17.55
+  section: Movimiento Y — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -30.0
+- t: 17.95
+  section: Movimiento Y — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: -38.9
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 35.0
+- t: 18.36
+  section: Movimiento Y — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: -55.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -30.0
+- t: 18.77
+  section: Movimiento Y — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: -38.9
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 35.0
+- t: 19.18
+  section: Movimiento Y — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: -0.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -30.0
+- t: 19.58
+  section: Letra — Eleva hacia adelante
+  interp: cubic
+  joints:
+    waist: 35.4
+    shoulder: 50.0
+    elbow: -6.0
+    wrist: -19.0
+    gripper: 38.0
+- t: 19.99
+  section: Letra — Retrocede y baja
+  interp: cubic
+  joints:
+    waist: 50.0
+    shoulder: -52.0
+    elbow: 120.0
+    wrist: 47.0
+    gripper: -32.0
+- t: 20.39
+  section: Letra — Eleva hacia adelante
+  interp: cubic
+  joints:
+    waist: 35.4
+    shoulder: 50.0
+    elbow: -6.0
+    wrist: -19.0
+    gripper: 38.0
+- t: 20.8
+  section: Letra — Retrocede y baja
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -52.0
+    elbow: 120.0
+    wrist: 47.0
+    gripper: -32.0
+- t: 21.2
+  section: Letra — Eleva hacia adelante
+  interp: cubic
+  joints:
+    waist: -35.4
+    shoulder: 50.0
+    elbow: -6.0
+    wrist: -19.0
+    gripper: 38.0
+- t: 21.61
+  section: Letra — Retrocede y baja
+  interp: cubic
+  joints:
+    waist: -50.0
+    shoulder: -52.0
+    elbow: 120.0
+    wrist: 47.0
+    gripper: -32.0
+- t: 22.02
+  section: Letra — Eleva hacia adelante
+  interp: cubic
+  joints:
+    waist: -35.4
+    shoulder: 50.0
+    elbow: -6.0
+    wrist: -19.0
+    gripper: 38.0
+- t: 22.43
+  section: Letra — Retrocede y baja
+  interp: cubic
+  joints:
+    waist: -0.0
+    shoulder: -52.0
+    elbow: 120.0
+    wrist: 47.0
+    gripper: -32.0
+- t: 22.83
+  section: Letra — Eleva hacia adelante
+  interp: cubic
+  joints:
+    waist: 35.4
+    shoulder: 50.0
+    elbow: -6.0
+    wrist: -19.0
+    gripper: 38.0
+- t: 23.24
+  section: Letra — Retrocede y baja
+  interp: cubic
+  joints:
+    waist: 50.0
+    shoulder: -52.0
+    elbow: 120.0
+    wrist: 47.0
+    gripper: -32.0
+- t: 23.64
+  section: Letra — Eleva hacia adelante
+  interp: cubic
+  joints:
+    waist: 35.4
+    shoulder: 50.0
+    elbow: -6.0
+    wrist: -19.0
+    gripper: 38.0
+- t: 24.05
+  section: Letra — Retrocede y baja
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -52.0
+    elbow: 120.0
+    wrist: 47.0
+    gripper: -32.0
+- t: 24.45
+  section: Letra — Eleva hacia adelante
+  interp: cubic
+  joints:
+    waist: -35.4
+    shoulder: 50.0
+    elbow: -6.0
+    wrist: -19.0
+    gripper: 38.0
+- t: 24.86
+  section: Letra — Retrocede y baja
+  interp: cubic
+  joints:
+    waist: -50.0
+    shoulder: -52.0
+    elbow: 120.0
+    wrist: 47.0
+    gripper: -32.0
+- t: 25.27
+  section: Letra — Eleva hacia adelante
+  interp: cubic
+  joints:
+    waist: -35.4
+    shoulder: 50.0
+    elbow: -6.0
+    wrist: -19.0
+    gripper: 38.0
+- t: 25.68
+  section: Letra — Retrocede y baja
+  interp: cubic
+  joints:
+    waist: -0.0
+    shoulder: -52.0
+    elbow: 120.0
+    wrist: 47.0
+    gripper: -32.0
+- t: 26.08
+  section: Letra — Eleva hacia adelante
+  interp: cubic
+  joints:
+    waist: 35.4
+    shoulder: 50.0
+    elbow: -6.0
+    wrist: -19.0
+    gripper: 38.0
+- t: 26.49
+  section: Letra — Retrocede y baja
+  interp: cubic
+  joints:
+    waist: 50.0
+    shoulder: -52.0
+    elbow: 120.0
+    wrist: 47.0
+    gripper: -32.0
+- t: 26.89
+  section: Letra — Eleva hacia adelante
+  interp: cubic
+  joints:
+    waist: 35.4
+    shoulder: 50.0
+    elbow: -6.0
+    wrist: -19.0
+    gripper: 38.0
+- t: 27.3
+  section: Letra — Retrocede y baja
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -52.0
+    elbow: 120.0
+    wrist: 47.0
+    gripper: -32.0
+- t: 27.7
+  section: Letra — Eleva hacia adelante
+  interp: cubic
+  joints:
+    waist: -35.4
+    shoulder: 50.0
+    elbow: -6.0
+    wrist: -19.0
+    gripper: 38.0
+- t: 28.11
+  section: Letra — Retrocede y baja
+  interp: cubic
+  joints:
+    waist: -50.0
+    shoulder: -52.0
+    elbow: 120.0
+    wrist: 47.0
+    gripper: -32.0
+- t: 28.52
+  section: Letra — Eleva hacia adelante
+  interp: cubic
+  joints:
+    waist: -35.4
+    shoulder: 50.0
+    elbow: -6.0
+    wrist: -19.0
+    gripper: 38.0
+- t: 28.93
+  section: Letra — Retrocede y baja
+  interp: cubic
+  joints:
+    waist: -0.0
+    shoulder: -52.0
+    elbow: 120.0
+    wrist: 47.0
+    gripper: -32.0
+- t: 29.33
+  section: Letra — Eleva hacia adelante
+  interp: cubic
+  joints:
+    waist: 35.4
+    shoulder: 50.0
+    elbow: -6.0
+    wrist: -19.0
+    gripper: 38.0
+- t: 29.74
+  section: Letra — Retrocede y baja
+  interp: cubic
+  joints:
+    waist: 50.0
+    shoulder: -52.0
+    elbow: 120.0
+    wrist: 47.0
+    gripper: -32.0
+- t: 30.14
+  section: Letra — Eleva hacia adelante
+  interp: cubic
+  joints:
+    waist: 35.4
+    shoulder: 50.0
+    elbow: -6.0
+    wrist: -19.0
+    gripper: 38.0
+- t: 30.55
+  section: Letra — Retrocede y baja
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -52.0
+    elbow: 120.0
+    wrist: 47.0
+    gripper: -32.0
+- t: 30.95
+  section: Letra — Eleva hacia adelante
+  interp: cubic
+  joints:
+    waist: -35.4
+    shoulder: 50.0
+    elbow: -6.0
+    wrist: -19.0
+    gripper: 38.0
+- t: 31.36
+  section: Letra — Retrocede y baja
+  interp: cubic
+  joints:
+    waist: -50.0
+    shoulder: -52.0
+    elbow: 120.0
+    wrist: 47.0
+    gripper: -32.0
+- t: 31.77
+  section: Letra — Eleva hacia adelante
+  interp: cubic
+  joints:
+    waist: -35.4
+    shoulder: 50.0
+    elbow: -6.0
+    wrist: -19.0
+    gripper: 38.0
+- t: 32.18
+  section: Letra — Retrocede y baja
+  interp: cubic
+  joints:
+    waist: -0.0
+    shoulder: -52.0
+    elbow: 120.0
+    wrist: 47.0
+    gripper: -32.0
+- t: 32.58
+  section: Invitar amigas — Pinza quieta izq
+  interp: cubic
+  joints:
+    waist: 55.0
+    shoulder: 22.0
+    elbow: 28.0
+    wrist: 20.0
+    gripper: 0.0
+- t: 33.4
+  section: Invitar amigas — Pinza quieta centro
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: 12.0
+    elbow: 36.0
+    wrist: 12.0
+    gripper: 0.0
+- t: 34.22
+  section: Invitar amigas — Pinza quieta der
+  interp: cubic
+  joints:
+    waist: -55.0
+    shoulder: 22.0
+    elbow: 28.0
+    wrist: 20.0
+    gripper: 0.0
+- t: 35.05
+  section: Invitar amigas — Subiendo al centro
+  interp: cubic
+  joints:
+    waist: 15.0
+    shoulder: 5.0
+    elbow: 24.0
+    wrist: 45.0
+    gripper: 0.0
+- t: 35.8
+  section: AMIGOS (seg 36) — Mano levantada + pinza horizontal
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -6.0
+    elbow: 18.0
+    wrist: 78.0
+    gripper: 0.0
+- t: 37.2
+  section: AMIGOS — Pausa congelada
+  interp: hold
+  joints:
+    waist: 0.0
+    shoulder: -6.0
+    elbow: 18.0
+    wrist: 78.0
+    gripper: 0.0
+- t: 37.8
+  section: Quiero saltar — Rebote izq arriba
+  interp: cubic
+  joints:
+    waist: 45.0
+    shoulder: 18.0
+    elbow: 10.0
+    wrist: -15.0
+    gripper: 35.0
+- t: 38.45
+  section: Quiero bailar — Rebote izq abajo
+  interp: cubic
+  joints:
+    waist: 35.0
+    shoulder: -30.0
+    elbow: 105.0
+    wrist: 35.0
+    gripper: -25.0
+- t: 39.15
+  section: Lo que tengo — Rebote der arriba
+  interp: cubic
+  joints:
+    waist: -45.0
+    shoulder: 18.0
+    elbow: 10.0
+    wrist: -15.0
+    gripper: 35.0
+- t: 39.85
+  section: Compartirlo — Rebote der abajo
+  interp: cubic
+  joints:
+    waist: -30.0
+    shoulder: -30.0
+    elbow: 105.0
+    wrist: 35.0
+    gripper: -25.0
+- t: 40.65
+  section: Compartirlo — Giro al frente
+  interp: cubic
+  joints:
+    waist: 15.0
+    shoulder: 15.0
+    elbow: 25.0
+    wrist: 20.0
+    gripper: 25.0
+- t: 41.35
+  section: Compartirlo — Preparando pausa
+  interp: cubic
+  joints:
+    waist: -10.0
+    shoulder: 20.0
+    elbow: 22.0
+    wrist: 35.0
+    gripper: 20.0
+- t: 42.0
+  section: CONTIGO (seg 42) — Pausa al frente
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: 25.0
+    elbow: 20.0
+    wrist: 45.0
+    gripper: 20.0
+- t: 43.6
+  section: CONTIGO — Pausa congelada
+  interp: hold
+  joints:
+    waist: 0.0
+    shoulder: 25.0
+    elbow: 20.0
+    wrist: 45.0
+    gripper: 20.0
+- t: 44.05
+  section: Coro (Movimiento Y) — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: 42.4
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 40.0
+- t: 44.46
+  section: Coro (Movimiento Y) — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: 60.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -35.0
+- t: 44.86
+  section: Coro (Movimiento Y) — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: 42.4
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 40.0
+- t: 45.27
+  section: Coro (Movimiento Y) — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -35.0
+- t: 45.67
+  section: Coro (Movimiento Y) — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: -42.4
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 40.0
+- t: 46.08
+  section: Coro (Movimiento Y) — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: -60.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -35.0
+- t: 46.49
+  section: Coro (Movimiento Y) — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: -42.4
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 40.0
+- t: 46.9
+  section: Coro (Movimiento Y) — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: -0.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -35.0
+- t: 47.3
+  section: Coro (Movimiento Y) — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: 42.4
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 40.0
+- t: 47.71
+  section: Coro (Movimiento Y) — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: 60.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -35.0
+- t: 48.11
+  section: Coro (Movimiento Y) — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: 42.4
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 40.0
+- t: 48.52
+  section: Coro (Movimiento Y) — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -35.0
+- t: 48.92
+  section: Coro (Movimiento Y) — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: -42.4
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 40.0
+- t: 49.33
+  section: Coro (Movimiento Y) — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: -60.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -35.0
+- t: 49.74
+  section: Coro (Movimiento Y) — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: -42.4
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 40.0
+- t: 50.15
+  section: Coro (Movimiento Y) — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: -0.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -35.0
+- t: 50.55
+  section: Coro (Movimiento Y) — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: 42.4
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 40.0
+- t: 50.96
+  section: Coro (Movimiento Y) — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: 60.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -35.0
+- t: 51.36
+  section: Coro (Movimiento Y) — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: 42.4
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 40.0
+- t: 51.77
+  section: Coro (Movimiento Y) — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -35.0
+- t: 52.17
+  section: Coro (Movimiento Y) — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: -42.4
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 40.0
+- t: 52.58
+  section: Coro (Movimiento Y) — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: -60.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -35.0
+- t: 52.99
+  section: Coro (Movimiento Y) — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: -42.4
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 40.0
+- t: 53.4
+  section: Coro (Movimiento Y) — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: -0.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -35.0
+- t: 53.8
+  section: Coro (Movimiento Y) — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: 42.4
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 40.0
+- t: 54.21
+  section: Coro (Movimiento Y) — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: 60.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -35.0
+- t: 54.61
+  section: Coro (Movimiento Y) — Giro base + arriba
+  interp: cubic
+  joints:
+    waist: 42.4
+    shoulder: -10.0
+    elbow: 46.0
+    wrist: -26.0
+    gripper: 40.0
+- t: 55.02
+  section: Coro (Movimiento Y) — Giro base + abajo
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: -34.0
+    elbow: 110.0
+    wrist: 39.0
+    gripper: -35.0
+- t: 56.0
+  section: BOOOM Rap — Mano arriba (acelerando)
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: 30.0
+    elbow: 10.0
+    wrist: -20.0
+    gripper: 12.0
+- t: 56.5
+  section: BOOOM Rap — Mano abajo (acelerando)
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: 30.0
+    elbow: 10.0
+    wrist: 75.0
+    gripper: 12.0
+- t: 56.95
+  section: BOOOM Rap — Mano arriba (acelerando)
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: 30.0
+    elbow: 10.0
+    wrist: -20.0
+    gripper: 12.0
+- t: 57.35
+  section: BOOOM Rap — Mano abajo (acelerando)
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: 30.0
+    elbow: 10.0
+    wrist: 75.0
+    gripper: 12.0
+- t: 57.7
+  section: BOOOM Rap — Mano arriba (acelerando)
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: 30.0
+    elbow: 10.0
+    wrist: -20.0
+    gripper: 12.0
+- t: 58.0
+  section: BOOOM Rap — Mano abajo (acelerando)
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: 30.0
+    elbow: 10.0
+    wrist: 75.0
+    gripper: 12.0
+- t: 58.26
+  section: BOOOM Rap — Mano arriba (acelerando)
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: 30.0
+    elbow: 10.0
+    wrist: -20.0
+    gripper: 12.0
+- t: 58.49
+  section: BOOOM Rap — Mano abajo (acelerando)
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: 30.0
+    elbow: 10.0
+    wrist: 75.0
+    gripper: 12.0
+- t: 58.69
+  section: BOOOM Rap — Mano arriba (acelerando)
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: 30.0
+    elbow: 10.0
+    wrist: -20.0
+    gripper: 12.0
+- t: 58.87
+  section: BOOOM Rap — Mano abajo (acelerando)
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: 30.0
+    elbow: 10.0
+    wrist: 75.0
+    gripper: 12.0
+- t: 59.03
+  section: BOOOM Rap — Mano arriba (acelerando)
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: 30.0
+    elbow: 10.0
+    wrist: -20.0
+    gripper: 12.0
+- t: 59.18
+  section: BOOOM Rap — Mano abajo (acelerando)
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: 30.0
+    elbow: 10.0
+    wrist: 75.0
+    gripper: 12.0
+- t: 59.32
+  section: BOOOM Rap — Mano arriba (acelerando)
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: 30.0
+    elbow: 10.0
+    wrist: -20.0
+    gripper: 12.0
+- t: 59.45
+  section: BOOOM Rap — Mano abajo (acelerando)
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: 30.0
+    elbow: 10.0
+    wrist: 75.0
+    gripper: 12.0
+- t: 59.58
+  section: BOOOM Rap — Mano arriba (acelerando)
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: 30.0
+    elbow: 10.0
+    wrist: -20.0
+    gripper: 12.0
+- t: 59.71
+  section: BOOOM Rap — Mano abajo (acelerando)
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: 30.0
+    elbow: 10.0
+    wrist: 75.0
+    gripper: 12.0
+- t: 59.84
+  section: BOOOM Rap — Mano arriba (acelerando)
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: 30.0
+    elbow: 10.0
+    wrist: -20.0
+    gripper: 12.0
+- t: 59.97
+  section: BOOOM Rap — Mano abajo (acelerando)
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: 30.0
+    elbow: 10.0
+    wrist: 75.0
+    gripper: 12.0
+- t: 60.6
+  section: Cierre — Recogiendo brazo
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: 12.0
+    elbow: 10.0
+    wrist: 15.0
+    gripper: 0.0
+- t: 62.0
+  section: Final seguro (HOME)
+  interp: cubic
+  joints:
+    waist: 0.0
+    shoulder: 0.0
+    elbow: 0.0
+    wrist: 0.0
+    gripper: 0.0

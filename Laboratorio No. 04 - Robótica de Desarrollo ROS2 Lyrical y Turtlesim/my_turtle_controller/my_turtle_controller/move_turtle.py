@@ -11,7 +11,6 @@ Implementa sin utilizar `turtle_teleop_key` y sin bloquear el ciclo de ROS 2:
        - q : detener completamente el movimiento de la tortuga.
   3. Dibujo automático de letras personalizadas del Grupo 5B (MAYÚSCULAS):
        - A, G, C, S : Ariel Giovanni Cárdenas Santisteban
-       - K, J, C, M : Kennet Jared Cruz Machuca
   4. Finalización segura con Ctrl+C o tecla 'x', restaurando la terminal.
 """
 
@@ -113,7 +112,7 @@ class TurtleController(Node):
         """Muestra el mapa de teclas disponibles al iniciar el nodo."""
         menu = (
             '\n==============================================================\n'
-            '  CONTROLADOR TURTLESIM — LAB 04 (Grupo 5B: Cárdenas & Cruz)\n'
+            '  CONTROLADOR TURTLESIM — LAB 04 (Grupo 5B: Ariel Cárdenas)\n'
             '==============================================================\n'
             '  Control manual (flechas):\n'
             '    ↑ / ↓ : Avanzar / Retroceder\n'
@@ -125,9 +124,8 @@ class TurtleController(Node):
             '    p : Activar / desactivar lápiz\n'
             '    a : Trayectoria automática con evasión de bordes\n'
             '    q : Detener movimiento inmediatamente\n'
-            '  Letras personalizadas — iniciales del equipo (MAYÚSCULAS):\n'
+            '            '  Letras personalizadas — iniciales (MAYÚSCULAS):\n'
             '    A, G, C, S : Ariel Giovanni Cárdenas Santisteban\n'
-            '    K, J, C, M : Kennet Jared Cruz Machuca\n'
             '  Salida segura:\n'
             '    x o Ctrl+C : Finalizar nodo\n'
             '==============================================================\n'

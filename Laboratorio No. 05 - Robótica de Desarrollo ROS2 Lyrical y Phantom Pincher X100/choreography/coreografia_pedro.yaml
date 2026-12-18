@@ -1,0 +1,95 @@
+title: "Pedro, Pedro, Pe- (Opcion 2 — Phantom X100)"
+song_option: 2
+youtube_url: "https://www.youtube.com/watch?v=OCZIzzQpJUw"
+bpm: 152.0
+audio_file: ""
+rate_hz: 30
+keyframes:
+  - t: 0.0
+    section: "Inicio seguro (HOME)"
+    interp: "hold"
+    joints: {waist: 0.0, shoulder: 0.0, elbow: 0.0, wrist: 0.0, gripper: 0.0}
+  - t: 2.0
+    section: "Intro vocal — Saludo"
+    interp: "cubic"
+    joints: {waist: 0.0, shoulder: -18.0, elbow: 35.0, wrist: -18.0, gripper: 35.0}
+  - t: 4.5
+    section: "Intro — Mirada izquierda"
+    interp: "cubic"
+    joints: {waist: 40.0, shoulder: 12.0, elbow: 20.0, wrist: -25.0, gripper: -30.0}
+  - t: 7.0
+    section: "Intro — Mirada derecha"
+    interp: "cubic"
+    joints: {waist: -40.0, shoulder: 12.0, elbow: 20.0, wrist: -25.0, gripper: 35.0}
+  - t: 9.5
+    section: "Build-up — Tension arriba"
+    interp: "cubic"
+    joints: {waist: 0.0, shoulder: -35.0, elbow: 65.0, wrist: -30.0, gripper: 50.0}
+  - t: 11.5
+    section: "Drop: Pedro!"
+    interp: "cubic"
+    joints: {waist: 55.0, shoulder: 22.0, elbow: -30.0, wrist: 25.0, gripper: -45.0}
+  - t: 13.5
+    section: "Drop: Pedro!"
+    interp: "cubic"
+    joints: {waist: -55.0, shoulder: 22.0, elbow: -30.0, wrist: 25.0, gripper: 45.0}
+  - t: 15.5
+    section: "Drop: Pedro, Pe-!"
+    interp: "cubic"
+    joints: {waist: 0.0, shoulder: -25.0, elbow: 50.0, wrist: -25.0, gripper: -45.0}
+  - t: 17.5
+    section: "Giro Mapache 1 (Izq)"
+    interp: "cubic"
+    joints: {waist: 85.0, shoulder: -20.0, elbow: 55.0, wrist: 25.0, gripper: 40.0}
+  - t: 20.0
+    section: "Giro Mapache 2 (Der)"
+    interp: "cubic"
+    joints: {waist: -85.0, shoulder: -20.0, elbow: 55.0, wrist: 25.0, gripper: -40.0}
+  - t: 22.5
+    section: "Ola de brazo — Subida"
+    interp: "cubic"
+    joints: {waist: 0.0, shoulder: -32.0, elbow: 60.0, wrist: -30.0, gripper: 45.0}
+  - t: 25.0
+    section: "Ola de brazo — Bajada"
+    interp: "cubic"
+    joints: {waist: 0.0, shoulder: 32.0, elbow: -42.0, wrist: 28.0, gripper: -45.0}
+  - t: 27.5
+    section: "Estribillo — Paso 1"
+    interp: "cubic"
+    joints: {waist: 45.0, shoulder: 25.0, elbow: 20.0, wrist: -20.0, gripper: 35.0}
+  - t: 29.5
+    section: "Estribillo — Paso 2"
+    interp: "cubic"
+    joints: {waist: -45.0, shoulder: 25.0, elbow: 20.0, wrist: -20.0, gripper: -35.0}
+  - t: 31.5
+    section: "Estribillo — Snap centro"
+    interp: "cubic"
+    joints: {waist: 0.0, shoulder: -22.0, elbow: 45.0, wrist: -20.0, gripper: 50.0}
+  - t: 34.0
+    section: "Drop 2: Pedro (Izq)"
+    interp: "cubic"
+    joints: {waist: 70.0, shoulder: 15.0, elbow: -35.0, wrist: 35.0, gripper: -45.0}
+  - t: 36.5
+    section: "Drop 2: Pedro (Der)"
+    interp: "cubic"
+    joints: {waist: -70.0, shoulder: 15.0, elbow: -35.0, wrist: 35.0, gripper: 45.0}
+  - t: 39.0
+    section: "Drop 2: Pe-! (Elevacion)"
+    interp: "cubic"
+    joints: {waist: 0.0, shoulder: -30.0, elbow: 55.0, wrist: -25.0, gripper: -40.0}
+  - t: 41.5
+    section: "Secuencia rapida — Izquierda"
+    interp: "cubic"
+    joints: {waist: 100.0, shoulder: 10.0, elbow: 30.0, wrist: -35.0, gripper: 40.0}
+  - t: 44.5
+    section: "Secuencia rapida — Derecha"
+    interp: "cubic"
+    joints: {waist: -100.0, shoulder: 10.0, elbow: 30.0, wrist: -35.0, gripper: -40.0}
+  - t: 47.5
+    section: "Cierre — Reverencia"
+    interp: "cubic"
+    joints: {waist: 0.0, shoulder: 30.0, elbow: 25.0, wrist: -35.0, gripper: 30.0}
+  - t: 51.0
+    section: "Final seguro (HOME)"
+    interp: "cubic"
+    joints: {waist: 0.0, shoulder: 0.0, elbow: 0.0, wrist: 0.0, gripper: 0.0}

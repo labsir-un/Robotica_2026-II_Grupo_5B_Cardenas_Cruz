@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro" name="phantomx_pincher">
+
+  <xacro:include filename="$(find pincher_description)/urdf/phantomx_pincher_utils.xacro"/>
+  <xacro:include filename="$(find pincher_description)/urdf/kit.xacro"/>
+  <xacro:include filename="$(find pincher_description)/urdf/phantomx_pincher_arm.xacro"/>
+  <xacro:include filename="$(find pincher_description)/urdf/phantomx_pincher.gazebo"/>
+
+  <xacro:macro name="bioloid_pincher_robot" params="
+    prefix:=''
+    show_kit:=true
+    collision:=true
+    ros2_control:=false
+    ros2_control_plugin:=fake
+    ros2_control_command_interface:=position
+    mimic_finger_joints:=true
+    gazebo_preserve_fixed_joint:=false
+  ">
+    <xacro:property name="base_link" value="base_link"/>
+
+    <xacro:phantomx_pincher_dummy_link
+        link_name="${prefix}${base_link}"
+        collision="${collision}"
+        gazebo_preserve_fixed_joint="${gazebo_preserve_fixed_joint}"/>
+
+    <xacro:if value="${show_kit}">
+      <xacro:phantomx_pincher_kit/>
+
+      <joint name="${prefix}${base_link}_joint" type="fixed">
+        <parent link="${prefix}${base_link}"/>
+        <child link="world_link"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+      </joint>
+
+      <joint name="${prefix}kit_to_arm_base_joint" type="fixed">
+        <parent link="caseBaseRobot_link"/>
+        <child link="${prefix}arm_base_link"/>
+        <origin xyz="0.01325 0 0.016" rpy="0 0 0"/>
+      </joint>
+    </xacro:if>
+
+    <xacro:unless value="${show_kit}">
+      <joint name="${prefix}base_to_arm_base_joint" type="fixed">
+        <parent link="${prefix}${base_link}"/>
+        <child link="${prefix}arm_base_link"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+      </joint>
+    </xacro:unless>
+
+    <xacro:phantomx_pincher
+        prefix="${prefix}"
+        base_link="arm_base_link"
+        collision="${collision}"
+        ros2_control="${ros2_control}"
+        ros2_control_plugin="${ros2_control_plugin}"
+        ros2_control_command_interface="${ros2_control_command_interface}"
+        mimic_finger_joints="${mimic_finger_joints}"
+        gazebo_preserve_fixed_joint="${gazebo_preserve_fixed_joint}"/>
+  </xacro:macro>
+
+</robot>

@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Laboratorio No. 05 — Phantom X Pincher X100 (ROS 2 Lyrical Luth)</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --card: #111a2e;
+    --card-2: #16223b;
+    --border: rgba(148, 163, 184, 0.22);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --unal-green: #22c55e;
+    --unal-gold: #eab308;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --danger: #f87171;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #050914;
+    color: var(--text);
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+  }
+
+  .deck-shell {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 12px;
+  }
+
+  .stage {
+    width: min(100%, calc((100vh - 70px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    background: radial-gradient(circle at 12% 10%, #172542 0%, var(--bg) 62%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+    position: relative;
+    overflow: hidden;
+  }
+
+  body.fullscreen-clean .deck-shell { padding: 0; }
+  body.fullscreen-clean .toolbar { display: none; }
+  body.fullscreen-clean .stage {
+    width: min(100vw, calc(100vh * 16 / 9));
+    border-radius: 0;
+    border: none;
+  }
+
+  .progress-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--unal-green), var(--accent), var(--unal-gold));
+    transition: width 0.25s ease;
+    z-index: 20;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 28px 38px 34px;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .slide.active { display: flex; }
+
+  .slide-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: var(--unal-gold);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  h1 {
+    font-size: clamp(24px, 2.7vw, 38px);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+  }
+  h2 {
+    font-size: clamp(19px, 1.9vw, 27px);
+    line-height: 1.2;
+    font-weight: 750;
+  }
+  h3 {
+    font-size: clamp(13px, 1.15vw, 16px);
+    color: var(--accent);
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .slide-num {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .slide-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    min-height: 0;
+  }
+
+  .slide-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 8px;
+    margin-top: 10px;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-height: 0; }
+  .grid-2-wide { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; min-height: 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+  .card {
+    background: rgba(17, 26, 46, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .card.accent { border-left: 4px solid var(--unal-green); }
+  .card.gold { border-left: 4px solid var(--unal-gold); }
+  .card.blue { border-left: 4px solid var(--accent); }
+
+  p, li {
+    font-size: clamp(11.5px, 1.0vw, 14px);
+    line-height: 1.42;
+    color: #dbe4f0;
+  }
+  ul { padding-left: 18px; }
+  li + li { margin-top: 4px; }
+
+  code {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    background: rgba(56, 189, 248, 0.12);
+    color: #7dd3fc;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: clamp(10.5px, 0.9vw, 12.8px);
+  }
+  th, td {
+    padding: 5px 7px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    text-align: left;
+  }
+  th {
+    background: rgba(56, 189, 248, 0.12);
+    color: #e2e8f0;
+    font-weight: 700;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(34, 197, 94, 0.15);
+    color: #86efac;
+    border: 1px solid rgba(34, 197, 94, 0.35);
+  }
+  .badge.gold { background: rgba(234, 179, 8, 0.14); color: #fde047; border-color: rgba(234, 179, 8, 0.35); }
+  .badge.blue { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
+
+  .img-box {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex: 1;
+    min-height: 0;
+  }
+  .img-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .img-caption {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .kpi {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 11px;
+    text-align: center;
+  }
+  .kpi .val { font-size: clamp(16px, 1.5vw, 22px); font-weight: 800; color: var(--unal-green); }
+  .kpi .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .cover-hero {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 24px;
+    align-items: center;
+    height: 100%;
+  }
+  .cover-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 16px; }
+  .authors-box {
+    background: rgba(17, 26, 46, 0.9);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--unal-gold);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-top: 12px;
+  }
+
+  .toolbar {
+    width: min(100%, calc((100vh - 70px) * 16 / 9));
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .btn-group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  button {
+    background: var(--card-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 6px 11px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  button:hover { border-color: var(--accent); color: #fff; }
+  button.primary { background: #14532d; border-color: #22c55e; }
+
+  .notes-drawer {
+    position: fixed;
+    left: 50%;
+    bottom: 52px;
+    transform: translateX(-50%);
+    width: min(1100px, 92vw);
+    max-height: 28vh;
+    overflow-y: auto;
+    background: rgba(10, 15, 29, 0.96);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 16px;
+    z-index: 50;
+    display: none;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+  }
+  .notes-drawer.open { display: block; }
+  .notes-drawer h4 { color: var(--unal-gold); font-size: 13px; margin-bottom: 5px; }
+  .notes-drawer p { font-size: 13px; line-height: 1.5; color: #e2e8f0; }
+
+  .formula {
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(11px, 0.95vw, 13px);
+    color: #bae6fd;
+  }
+
+  @media print {
+    @page { size: landscape; margin: 0; }
+    html, body {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      background: #0b1120;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .toolbar, .notes-drawer, .progress-bar { display: none !important; }
+    .deck-shell { display: block; padding: 0; height: auto; width: 100%; }
+    .stage {
+      width: 100%;
+      aspect-ratio: auto;
+      border: none;
+      box-shadow: none;
+      background: none;
+      overflow: visible;
+    }
+    .slide {
+      display: flex !important;
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      page-break-after: always;
+      background: radial-gradient(circle at 12% 10%, #172542 0%, #0b1120 62%);
+    }
+  }
+</style>
+</head>
+<body>
+<div class="deck-shell">
+  <div class="stage" id="stage">
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- SLIDE 1: PORTADA -->
+    <section class="slide active" data-title="Portada — Laboratorio No. 05">
+      <div class="slide-body">
+        <div class="cover-hero">
+          <div>
+            <div class="eyebrow">Universidad Nacional de Colombia · Sede Bogotá · LabSIR</div>
+            <h1>Laboratorio No. 05<br/>Phantom X Pincher X100 en ROS 2 Lyrical Luth</h1>
+            <p style="margin-top:10px; font-size:15px; color:#cbd5e1;">
+              Cinemática Directa (DH), Cinemática Inversa Analítica, Trayectorias, Trazado Virtual y Coreografía Musical en Simulación con RViz2
+            </p>
+            <div class="cover-pills">
+              <span class="badge">Ubuntu 26.04 LTS</span>
+              <span class="badge blue">ROS 2 Lyrical Luth</span>
+              <span class="badge blue">RMW CycloneDDS</span>
+              <span class="badge gold">Simulación 100% Verificada</span>
+            </div>
+            <div class="authors-box">
+              <p><strong>Asignatura:</strong> Robótica (2026-II) · Departamento de Ingeniería Mecánica y Mecatrónica</p>
+              <p style="margin-top:4px;"><strong>Grupo 5B:</strong> Ariel Giovanni Cárdenas Santisteban</p>
+            </div>
+          </div>
+          <div class="card" style="height: 82%; justify-content: center;">
+            <div class="img-box">
+              <img src="../Plano_Lab5/PincherX-100.jpg" alt="Phantom X Pincher X100" />
+            </div>
+            <div class="img-caption">Manipulador Phantom X Pincher X100 (5 GDL incl. pinza)</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Robótica 2026-II · LabSIR UNAL</span>
+        <span>Grupo 5B · 1 / 12</span>
+      </div>
+      <template class="speaker-note">
+        Buenas tardes. Soy Ariel Giovanni Cárdenas Santisteban, integrante del Grupo 5B en la asignatura Robótica 2026-II de la Universidad Nacional de Colombia. En esta presentación expongo el desarrollo completo de las 15 actividades del Laboratorio 5 sobre el manipulador Phantom X Pincher X100 en simulación sobre ROS 2 Lyrical Luth y RViz2.
+      </template>
+    </section>
+
+    <!-- SLIDE 2: ARQUITECTURA ROS 2 -->
+    <section class="slide" data-title="Objetivos y Arquitectura ROS 2 Lyrical">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Arquitectura del Sistema</div>
+          <h2>Objetivos, Entorno y Paquetes en ROS 2 Lyrical Luth</h2>
+        </div>
+        <div class="slide-num">Diapositiva 2 / 12</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card accent">
+            <h3>1. pincher_description</h3>
+            <p>Modelos URDF/Xacro duales (<code>robot_variant:=bioloid</code> del KIT LabSIR y <code>px100</code>), 34 mallas STL/DAE reales, <code>robot_state_publisher</code> y configuración <code>pincher.rviz</code>.</p>
+          </div>
+          <div class="card blue">
+            <h3>2. pincher_control</h3>
+            <p>Nodo <code>control_servo</code> compatible con AX-12A y XL430 mediante perfiles YAML. En modo simulación (<code>use_hardware:=false</code>) cierra el lazo enviando <code>/joint_states</code> a 30 Hz.</p>
+          </div>
+          <div class="card gold">
+            <h3>3. lab05_code</h3>
+            <p>Nodos de calibración, interpolación, sinusoidal, DH (<code>fk_dh</code>), IK analítica (<code>ik</code>), trazado (<code>tracing</code>), coreografía (<code>choreography</code>) y Web Studio / CLI.</p>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:4px;">
+          <div class="card">
+            <h3>Flujo de Comunicación ROS 2</h3>
+            <ul>
+              <li><strong>Comandos articulares:</strong> todos los nodos publican en <code>/pincher/command</code> (<code>sensor_msgs/JointState</code> en rad).</li>
+              <li><strong>Estado y TF:</strong> <code>pincher_controller</code> publica <code>/joint_states</code> hacia <code>robot_state_publisher</code> y RViz2.</li>
+              <li><strong>Trayectoria 3D:</strong> <code>tracing</code> y Web Studio publican <code>Marker (LINE_STRIP)</code> en <code>/tcp_trajectory</code>.</li>
+              <li><strong>Servicios de seguridad:</strong> <code>/pincher/home</code>, <code>/pincher/torque_enable</code> y <code>/pincher/software_stop</code>.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Decisiones de Ingeniería</h3>
+            <ul>
+              <li>Desarrollo 100% nativo en <strong>ROS 2 Lyrical Luth</strong> (Ubuntu 26.04 LTS) con <code>rmw_cyclonedds_cpp</code>.</li>
+              <li>Parche de renderizado en WSLg (<code>QT_QPA_PLATFORM=xcb</code>) en launches para estabilidad de RViz2.</li>
+              <li>Soporte completo tanto por interfaz gráfica (<strong>Web Studio puerto 5050</strong>) como por flujo <strong>100% CLI</strong> sin HTML (<code>lab05_cli.launch.py</code>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Objetivos y Arquitectura Modular</span>
+        <span>2 / 12</span>
+      </div>
+      <template class="speaker-note">
+        Nuestra arquitectura se construyó en ROS 2 Lyrical Luth sobre Ubuntu 26.04 usando CycloneDDS y se divide en tres paquetes ament_python: pincher_description contiene el URDF y las mallas 3D del kit LabSIR y del PX100; pincher_control ejecuta el controlador unificado para AX-12A y XL430, que en simulación publica /joint_states a 30 Hz; y lab05_code agrupa el motor cinemático y los nodos de cada actividad comunicándose por /pincher/command y /tcp_trajectory.
+      </template>
+    </section>
+
+    <!-- SLIDE 3: ACTIVIDADES 1-3 -->
+    <section class="slide" data-title="Actividades 1–3 — Modelo y Dimensiones">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Actividades 1, 2 y 3</div>
+          <h2>Identificación Articular y Medición Geométrica STL</h2>
+        </div>
+        <div class="slide-num">Diapositiva 3 / 12</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-wide" style="height:100%;">
+          <div class="card" style="justify-content: space-between;">
+            <div>
+              <h3>Tabla de Articulaciones e IDs (Act. 2)</h3>
+              <table>
+                <thead>
+                  <tr><th>Junta</th><th>ID</th><th>HOME (0°)</th><th>Sentido (+)</th><th>Función</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Base (<code>waist</code>)</td><td>1</td><td>Centro +X</td><td>Antihorario (+Z)</td><td>Giro de base</td></tr>
+                  <tr><td>Hombro (<code>shoulder</code>)</td><td>2</td><td>Vertical +Z</td><td>Inclinación +X</td><td>Elevación brazo</td></tr>
+                  <tr><td>Codo (<code>elbow</code>)</td><td>3</td><td>Alineado</td><td>Flexión adelante</td><td>Alcance radial</td></tr>
+                  <tr><td>Muñeca (<code>wrist</code>)</td><td>4</td><td>Alineado</td><td>Inclinación adelante</td><td>Orientación TCP</td></tr>
+                  <tr><td>Pinza (<code>gripper</code>)</td><td>5</td><td>Neutra</td><td>Apertura / cierre</td><td>Efector final</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="kpi-row" style="margin-top:8px;">
+              <div class="kpi"><div class="val">54.0</div><div class="lbl">L1 Base (mm)</div></div>
+              <div class="kpi"><div class="val">99.5</div><div class="lbl">L2 / L3 (mm)</div></div>
+              <div class="kpi"><div class="val">83.5</div><div class="lbl">L4 TCP (mm)</div></div>
+              <div class="kpi"><div class="val">282.5</div><div class="lbl">Alcance máx (mm)</div></div>
+            </div>
+            <p style="font-size:12px; color:var(--muted);">
+              Medición automatizada vía <code>ros2 run lab05_code measure_stl</code>: altura total desde <code>arm_base_link</code> = <code>336.5 mm</code> (y <code>+70.0 mm</code> adicionales con plataforma KIT <code>show_kit:=true</code>).
+            </p>
+          </div>
+          <div class="card">
+            <div class="img-box">
+              <img src="../Plano_Lab5/diagrama_dh_dimensiones.png" alt="Diagrama DH y dimensiones" />
+            </div>
+            <div class="img-caption">Diagrama geométrico, ejes Z y tabla DH generados desde los modelos</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Actividades 1–3 · Identificación y Dimensiones</span>
+        <span>3 / 12</span>
+      </div>
+      <template class="speaker-note">
+        En las actividades 1 a 3 verificamos el modelo Bioloid en RViz2 e identificamos los cinco servos DYNAMIXEL, sus ejes positivos y la postura segura HOME vertical hacia +Z. Con el script measure_stl obtuvimos las dimensiones exactas desde la base del brazo: L1 de 54.0 milímetros, eslabones L2 y L3 de 99.5 milímetros cada uno y muñeca a TCP L4 de 83.5 milímetros, para un alcance radial máximo de 282.5 milímetros y altura máxima de 336.5 milímetros.
+      </template>
+    </section>
+
+    <!-- SLIDE 4: ACTIVIDADES 4-6 -->
+    <section class="slide" data-title="Actividades 4–6 — Calibración y Límites Seguros">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Actividades 4, 5 y 6</div>
+          <h2>Movimiento Individual, Calibración y Límites Seguros</h2>
+        </div>
+        <div class="slide-num">Diapositiva 4 / 12</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="height:100%;">
+          <div class="card" style="justify-content: space-between;">
+            <div>
+              <h3>Resultados de Calibración en Simulación (Act. 5)</h3>
+              <p style="margin-bottom:6px;">
+                Evaluando 5 puntos por junta con cuantización AX-12A (<code>1023 pasos / 300° ≈ 0.293°</code>), se registró <code>e_q = q_deseado - q_medido</code> sobre <code>/joint_states</code>:
+              </p>
+              <table>
+                <thead>
+                  <tr><th>Articulación</th><th>Error máx.</th><th>Error prom.</th><th>Home Raw</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Base / Hombro / Codo / Muñeca</td><td><code>0.12°</code></td><td><code>0.00° / -0.03°</code></td><td><code>512</code></td></tr>
+                  <tr><td>Pinza (<code>gripper</code>)</td><td><code>0.09°</code></td><td><code>0.00°</code></td><td><code>512</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="margin-top:8px;">
+              <h3>Límites Seguros vs. Topes URDF (Act. 6)</h3>
+              <table>
+                <thead>
+                  <tr><th>Articulación</th><th>Tope URDF</th><th>Límite Seguro (<code>safe_limits.yaml</code>)</th><th>Margen</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Base</td><td><code>[-150°, 150°]</code></td><td><code>[-145°, +145°]</code></td><td><code>5°</code></td></tr>
+                  <tr><td>Hombro</td><td><code>[-120°, 120°]</code></td><td><code>[-96°, +96°]</code></td><td><code>24°</code></td></tr>
+                  <tr><td>Codo</td><td><code>[-139°, 139°]</code></td><td><code>[-135°, +135°]</code></td><td><code>4°</code></td></tr>
+                  <tr><td>Muñeca</td><td><code>[-98°, 103°]</code></td><td><code>[-94°, +99°]</code></td><td><code>4°</code></td></tr>
+                  <tr><td>Pinza</td><td><code>[-90°, 90°]</code></td><td><code>[-60°, +60°]</code></td><td><code>30°</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="img-box">
+              <img src="../results/calibration/calibracion_resumen.png" alt="Resumen de calibración" />
+            </div>
+            <div class="img-caption">Error máximo y promedio obtenido por articulación (<code>calibration --motor-model ax12a</code>)</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Actividades 4–6 · Seguridad y Lazo Articular</span>
+        <span>4 / 12</span>
+      </div>
+      <template class="speaker-note">
+        En la actividad 4 movimos cada articulación independientemente regresando a HOME. En la actividad 5 corrimos el nodo de calibración conectado a /joint_states: en simulación con el modelo AX-12A el error máximo es de apenas 0.12 grados debido únicamente a la discretización de 10 bits, manteniendo el centro recomendado en 512. Para la actividad 6 impusimos límites seguros en safe_limits.yaml dentro del controlador, dejando un margen de 24 grados en hombro y 30 grados en pinza para evitar colisiones.
+      </template>
+    </section>
+
+    <!-- SLIDE 5: ACTIVIDADES 7-8 -->
+    <section class="slide" data-title="Actividades 7–8 — Simultáneo vs. Secuencial">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Actividades 7 y 8</div>
+          <h2>Movimiento Simultáneo vs. Movimiento Secuencial</h2>
+        </div>
+        <div class="slide-num">Diapositiva 5 / 12</div>
+      </div>
+      <div class="slide-body">
+        <div class="card">
+          <h3>Configuraciones Evaluadas de la Guía (Act. 7)</h3>
+          <table>
+            <thead>
+              <tr><th>Configuración</th><th>q1 Base</th><th>q2 Hombro</th><th>q3 Codo</th><th>q4 Muñeca</th><th>q5 Pinza</th><th>Verificación de Seguridad</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Config 1 (HOME)</strong></td><td>0°</td><td>0°</td><td>0°</td><td>0°</td><td>0°</td><td><span class="badge">Segura · Referencia</span></td></tr>
+              <tr><td><strong>Config 2</strong></td><td>+25°</td><td>+25°</td><td>+20°</td><td>-20°</td><td>0°</td><td><span class="badge">Segura · Alcance medio</span></td></tr>
+              <tr><td><strong>Config 3</strong></td><td>-35°</td><td>+35°</td><td>-30°</td><td>+30°</td><td>0°</td><td><span class="badge">Segura · Alcance lateral</span></td></tr>
+              <tr><td><strong>Config 4</strong></td><td>+85°</td><td>-20°</td><td>+55°</td><td>+25°</td><td>0°</td><td><span class="badge">Segura · Despliegue alto</span></td></tr>
+              <tr><td><strong>Config 5</strong></td><td>+80°</td><td>-35°</td><td>+55°</td><td>-45°</td><td>0°</td><td><span class="badge">Segura · Dentro de límites</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-3">
+          <div class="card accent">
+            <h3>Tiempo de Ejecución</h3>
+            <p>El movimiento <strong>simultáneo</strong> completa la transición en una sola ventana <code>T</code> (<code>~1.3 s</code>), mientras el <strong>secuencial</strong> suma los tiempos de las 5 articulaciones (<code>~4.5–5T</code>).</p>
+          </div>
+          <div class="card blue">
+            <h3>Trayectoria del TCP</h3>
+            <p>En modo <strong>simultáneo</strong> el efector describe un arco continuo en el espacio; en modo <strong>secuencial</strong> (Base → Hombro → Codo → Muñeca → Pinza) traza una ruta quebrada por segmentos.</p>
+          </div>
+          <div class="card gold">
+            <h3>Suavidad y Riesgo</h3>
+            <p>El <strong>secuencial</strong> facilita depurar articulaciones aisladas, pero con interpolación cúbica/quíntica el <strong>simultáneo</strong> logra transiciones fluidas y sincronizadas sin picos bruscos.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Actividades 7–8 · Comparación de Coordinación Articular</span>
+        <span>5 / 12</span>
+      </div>
+      <template class="speaker-note">
+        Las cinco configuraciones definidas en la actividad 7 resultaron 100% válidas dentro de nuestros límites seguros. Al comparar la ejecución simultánea frente a la secuencial de la actividad 8 observamos tres diferencias claras: primero, el modo simultáneo tarda cerca de la quinta parte del tiempo; segundo, su trayectoria espacial es una curva continua en lugar de cinco arcos desacoplados; y tercero, combinado con interpolación polinómica evita paradas intermedias y mejora la fluidez del movimiento.
+      </template>
+    </section>
+
+    <!-- SLIDE 6: ACTIVIDADES 9-10 -->
+    <section class="slide" data-title="Actividades 9–10 — Interpolación y Sinusoidal">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Actividades 9 y 10</div>
+          <h2>Interpolación Articular y Seguimiento Sinusoidal</h2>
+        </div>
+        <div class="slide-num">Diapositiva 6 / 12</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="height:100%;">
+          <div class="card">
+            <h3>Interpolación Lineal vs. Cúbica vs. Quíntica (Act. 9)</h3>
+            <div class="img-box">
+              <img src="../results/interpolation/interpolacion_comparativa.png" alt="Comparación de interpolación" />
+            </div>
+            <p style="margin-top:6px; font-size:12px;">
+              La <strong>lineal</strong> presenta discontinuidades de velocidad en extremos; la <strong>cúbica</strong> garantiza velocidad nula en inicio/fin (<code>C¹</code>) y la <strong>quíntica</strong> anula además la aceleración (<code>C²</code>).
+            </p>
+          </div>
+          <div class="card">
+            <h3>Seguimiento Sinusoidal en Simulación 30 Hz (Act. 10)</h3>
+            <div class="img-box">
+              <img src="../results/sinusoidal/sinusoidal_resultados.png" alt="Resultados trayectoria sinusoidal" />
+            </div>
+            <table style="margin-top:6px;">
+              <thead><tr><th>Prueba (Hombro)</th><th>Error Máximo</th><th>RMSE</th></tr></thead>
+              <tbody>
+                <tr><td><code>A = 30°, f = 0.25 Hz</code></td><td><code>1.24°</code></td><td><code>0.49°</code></td></tr>
+                <tr><td><code>A = 30°, f = 0.50 Hz</code></td><td><code>2.38°</code></td><td><code>0.95°</code></td></tr>
+                <tr><td><code>A = 60°, f = 0.25 Hz</code></td><td><code>2.42°</code></td><td><code>0.92°</code></td></tr>
+                <tr><td><code>A = 60°, f = 0.50 Hz</code></td><td><code>4.71°</code></td><td><code>1.98°</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Actividades 9–10 · Suavidad Polinómica y Error Dinámico</span>
+        <span>6 / 12</span>
+      </div>
+      <template class="speaker-note">
+        En la actividad 9 comparamos interpolación lineal, cúbica y quíntica entre configuraciones alejadas: mientras la lineal tiene velocidad constante con saltos bruscos al arrancar y frenar, las curvas cúbica y quíntica garantizan velocidad cero en extremos y aceleración nula en el caso quíntico. En la actividad 10 ejecutamos cuatro sinusoides en el hombro midiendo /joint_states en vivo a 30 Hz: el error cuadrático medio creció proporcionalmente con el producto amplitud-frecuencia, pasando de 0.49 grados en 30 grados a 0.25 Hz hasta 1.98 grados en 60 grados a 0.50 Hz por el retardo discreto del controlador.
+      </template>
+    </section>
+
+    <!-- SLIDE 7: ACTIVIDAD 11 -->
+    <section class="slide" data-title="Actividad 11 — Cinemática Directa DH">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Actividad 11</div>
+          <h2>Cinemática Directa por Parámetros Denavit–Hartenberg</h2>
+        </div>
+        <div class="slide-num">Diapositiva 7 / 12</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-wide">
+          <div class="card accent">
+            <h3>Tabla DH Estándar (<code>arm_base_link → TCP</code>)</h3>
+            <table>
+              <thead>
+                <tr><th>i</th><th>Articulación</th><th>θᵢ</th><th>dᵢ (mm)</th><th>aᵢ (mm)</th><th>αᵢ</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>Base (<code>waist</code>)</td><td><code>q₁</code></td><td>54.00</td><td>0.00</td><td>-90.0°</td></tr>
+                <tr><td>2</td><td>Hombro (<code>shoulder</code>)</td><td><code>q₂ - 90°</code></td><td>0.00</td><td>99.50</td><td>+0.0°</td></tr>
+                <tr><td>3</td><td>Codo (<code>elbow</code>)</td><td><code>q₃</code></td><td>0.00</td><td>99.50</td><td>+0.0°</td></tr>
+                <tr><td>4</td><td>Muñeca (<code>wrist</code>)</td><td><code>q₄</code></td><td>0.00</td><td>83.50</td><td>+0.0°</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card blue" style="justify-content: center;">
+            <h3>Modelo Homogéneo</h3>
+            <div class="formula">⁰T₄(q) = A₁(q₁) · A₂(q₂−90°) · A₃(q₃) · A₄(q₄)</div>
+            <p style="margin-top:8px;">
+              A partir de la matriz resultante <code>⁰T₄</code> se extraen la posición <code>(x, y, z)</code> y los ángulos de Euler <code>(roll, pitch, yaw)</code> en convención ZYX, coincidentes con el árbol TF de RViz2 (discrepancia &lt; 0.01 mm).
+            </p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Evaluación Numérica sobre las 5 Configuraciones de la Actividad 7 (<code>arm_base_link</code>)</h3>
+          <table>
+            <thead>
+              <tr><th>Configuración</th><th>q [q₁, q₂, q₃, q₄] (°)</th><th>x (mm)</th><th>y (mm)</th><th>z (mm)</th><th>Roll (°)</th><th>Pitch (°)</th><th>Yaw (°)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Config 1 (HOME)</td><td>[0, 0, 0, 0]</td><td>0.00</td><td>0.00</td><td>336.50</td><td>-90.0</td><td>-90.0</td><td>0.0</td></tr>
+              <tr><td>Config 2</td><td>[25, 25, 20, -20]</td><td>133.86</td><td>62.42</td><td>290.21</td><td>-90.0</td><td>-65.0</td><td>25.0</td></tr>
+              <tr><td>Config 3</td><td>[-35, 35, -30, 30]</td><td>93.09</td><td>-65.18</td><td>303.03</td><td>-90.0</td><td>-55.0</td><td>-35.0</td></tr>
+              <tr><td>Config 4</td><td>[85, -20, 55, 25]</td><td>8.31</td><td>94.99</td><td>270.76</td><td>-90.0</td><td>-30.0</td><td>85.0</td></tr>
+              <tr><td>Config 5</td><td>[80, -35, 55, -45]</td><td>-10.13</td><td>-57.44</td><td>304.68</td><td>90.0</td><td>-65.0</td><td>-100.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Actividad 11 · Validación DH vs. RViz2</span>
+        <span>7 / 12</span>
+      </div>
+      <template class="speaker-note">
+        En la actividad 11 dedujimos la tabla Denavit-Hartenberg estándar desde arm_base_link hasta el TCP, con offset de -90 grados en el hombro debido a que el cero del brazo apunta hacia +Z. Multiplicando las cuatro matrices homogéneas evaluamos las cinco configuraciones de la actividad 7, obteniendo por ejemplo (0, 0, 336.5 mm) en HOME y (133.86, 62.42, 290.21 mm) en la configuración 2, valores que coinciden exactamente con los marcos TF mostrados en RViz2.
+      </template>
+    </section>
+
+    <!-- SLIDE 8: ACTIVIDAD 12 -->
+    <section class="slide" data-title="Actividad 12 — Cinemática Inversa Analítica">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Actividad 12</div>
+          <h2>Cinemática Inversa Analítica (x, y, z, θ)</h2>
+        </div>
+        <div class="slide-num">Diapositiva 8 / 12</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card accent">
+            <h3>Desacople Geométrico y Ramas</h3>
+            <div class="formula">
+              q₁ = atan2(y, x), &nbsp; r = √(x²+y²), &nbsp; φ = 90° − θ<br/>
+              r_w = r − L₄·sin(φ), &nbsp; z_w = z − L₁ − L₄·cos(φ)<br/>
+              cos(q₃) = (r_w² + z_w² − L₂² − L₃²) / (2·L₂·L₃)
+            </div>
+            <ul style="margin-top:8px;">
+              <li>Genera <strong>codo arriba</strong> y <strong>codo abajo</strong> (±√(1 − cos²q₃)) ordenadas por altura real <code>z_codo = L₁ + L₂·cos(q₂)</code>.</li>
+              <li>Descarta automáticamente ramas fuera de <code>safe_limits.yaml</code>, rechaza puntos con <code>d_w &gt; 199.0 mm</code> y escoge la rama más cercana a <code>q_actual</code>.</li>
+            </ul>
+          </div>
+          <div class="card blue">
+            <h3>Casos de Prueba Ejecutados (<code>lab05_code ik</code>)</h3>
+            <table>
+              <thead><tr><th>Objetivo (x,y,z,θ)</th><th>Rama Elegida</th><th>Estado</th><th>err FK</th></tr></thead>
+              <tbody>
+                <tr><td>Frontal (180, 0, 120, 0°)</td><td><code>codo_arriba</code></td><td><span class="badge">Válida</span></td><td>0.0005 mm</td></tr>
+                <tr><td>Lat. Izq (130, 90, 130, -15°)</td><td><code>codo_arriba</code></td><td><span class="badge">Válida</span></td><td>0.0008 mm</td></tr>
+                <tr><td>Lat. Der (130, -90, 140, 10°)</td><td><code>codo_arriba</code></td><td><span class="badge">Válida</span></td><td>0.0004 mm</td></tr>
+                <tr><td>Bajo (150, 30, 70, -45°)</td><td><code>codo_arriba</code></td><td><span class="badge">Válida</span></td><td>0.0005 mm</td></tr>
+                <tr><td>Alto (70, 0, 260, 45°)</td><td>Ambas válidas → <code>codo_arriba</code></td><td><span class="badge">Válida</span></td><td>0.0005 mm</td></tr>
+                <tr><td>Lejano (400, 0, 200, 0°)</td><td>— (<code>348.6 &gt; 199 mm</code>)</td><td><span class="badge" style="color:#fca5a5;border-color:#f87171;">Rechazada</span></td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Actividad 12 · Solución Cerrada y Filtrado por Límites</span>
+        <span>8 / 12</span>
+      </div>
+      <template class="speaker-note">
+        Para la cinemática inversa de la actividad 12 resolvimos la geometría de forma analítica cerrada: primero hallamos q1 con atan2, retrocedemos L4 según el ángulo respecto a la horizontal para ubicar el centro de muñeca, y aplicamos ley de cosenos para obtener las soluciones de codo arriba y codo abajo. En las cinco posiciones alcanzables probadas el error de reconstrucción por FK fue menor a una milésima de milímetro, filtrando automáticamente configuraciones que violaran los límites articulares o superaran los 199 mm de alcance de muñeca.
+      </template>
+    </section>
+
+    <!-- SLIDE 9: ACTIVIDADES 13-14 -->
+    <section class="slide" data-title="Actividades 13–14 — Teach & Repeat y Trazado">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Actividades 13 y 14</div>
+          <h2>Enseñanza de Poses (YAML) y Trazado Virtual en RViz2</h2>
+        </div>
+        <div class="slide-num">Diapositiva 9 / 12</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-wide" style="height:100%;">
+          <div class="card" style="justify-content: space-between;">
+            <div>
+              <h3>Teach &amp; Repeat YAML (Act. 13)</h3>
+              <ul>
+                <li>Archivo <code>poses/teach_repeat_poses.yaml</code> con <strong>8 poses</strong> nombradas (<code>Home_Inicial</code> → <code>Retorno_Seguro</code>).</li>
+                <li>Permite capturar, renombrar, ajustar tiempo de transición, reproducir en orden y detener en cualquier instante desde Web Studio.</li>
+              </ul>
+            </div>
+            <div style="margin-top:8px;">
+              <h3>Trazado Cartesiano por IK (Act. 14)</h3>
+              <ul>
+                <li>Generación de vértices en el plano vertical frontal (<code>X = 165 mm</code>, tamaño <code>60 mm</code>) resueltos punto a punto mediante <code>ik_solve</code>.</li>
+                <li>Publicación en <code>/tcp_trajectory</code> (<code>Marker LINE_STRIP</code>) sobre <code>base_link</code> para trazo virtual continuo en RViz2.</li>
+                <li>En las iniciales <strong>A G</strong> (Grupo 5B) se implementa retracción de <code>−25 mm</code> en <code>X</code> entre trazos independientes.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="grid-4" style="height:100%;">
+            <div class="card"><div class="img-box"><img src="../results/tracing/trazado_triangle.png" alt="Trazado triángulo" /></div><div class="img-caption">Triángulo</div></div>
+            <div class="card"><div class="img-box"><img src="../results/tracing/trazado_square.png" alt="Trazado cuadrado" /></div><div class="img-caption">Cuadrado</div></div>
+            <div class="card"><div class="img-box"><img src="../results/tracing/trazado_circle.png" alt="Trazado círculo" /></div><div class="img-caption">Círculo</div></div>
+            <div class="card"><div class="img-box"><img src="../results/tracing/trazado_initials.png" alt="Trazado iniciales AG" /></div><div class="img-caption">Iniciales A G</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Actividades 13–14 · Repetición de Poses y Figuras por IK</span>
+        <span>9 / 12</span>
+      </div>
+      <template class="speaker-note">
+        En la actividad 13 implementamos el módulo Teach and Repeat almacenando 8 poses nombradas en archivo YAML con tiempo de transición configurable y retorno seguro a HOME. En la actividad 14 generamos trayectorias cartesianas para triángulo, cuadrado, círculo y las iniciales A G del grupo en un plano frontal a 165 milímetros, resolviéndolas mediante nuestra cinemática inversa. Como muestran las cuatro gráficas, la trayectoria ejecutada por cinemática directa coincide exactamente con la trayectoria deseada.
+      </template>
+    </section>
+
+    <!-- SLIDE 10: ACTIVIDAD 15 -->
+    <section class="slide" data-title="Actividad 15 — Coreografía Musical (62 s)">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Actividad 15 · Reto Final</div>
+          <h2>Coreografía Robótica Sincronizada (<em>Chipi Chipi Chapa Chapa</em>)</h2>
+        </div>
+        <div class="slide-num">Diapositiva 10 / 12</div>
+      </div>
+      <div class="slide-body">
+        <div class="kpi-row">
+          <div class="kpi"><div class="val">62.0 s</div><div class="lbl">Duración (&ge; 45 s ✓)</div></div>
+          <div class="kpi"><div class="val">142</div><div class="lbl">Keyframes YAML (50 Hz)</div></div>
+          <div class="kpi"><div class="val">147.7 BPM</div><div class="lbl">Audio Sincronizado</div></div>
+          <div class="kpi"><div class="val">5 / 5</div><div class="lbl">Juntas en Límites Seguros</div></div>
+        </div>
+        <div class="grid-2-wide" style="flex:1; min-height:0;">
+          <div class="card">
+            <div class="img-box">
+              <img src="../results/choreography/coreografia_chipi_chipi.png" alt="Trayectoria y pitch de la coreografía" />
+            </div>
+          </div>
+          <div class="card gold" style="justify-content: space-between;">
+            <h3>Estructura Musical y Requisitos</h3>
+            <ul>
+              <li><strong>0.0–6.5 s (Sonido 1):</strong> elevación y bajada sincronizada de brazo y pinza.</li>
+              <li><strong>6.5–19.0 s (Movimiento Y):</strong> giro alternado de base mientras mantiene el bombeo vertical.</li>
+              <li><strong>19.0–32.0 s (Estrofa):</strong> desplazamiento combinado hacia adelante y atrás.</li>
+              <li><strong>35.8 s (&ldquo;Amigos&rdquo;) y 42.0 s (&ldquo;Contigo&rdquo;):</strong> pausas marcadas arriba con pinza horizontal (<code>pitch_horiz = 0°</code>).</li>
+              <li><strong>56.0–60.0 s (&ldquo;BOOOM&rdquo;):</strong> extensión frontal con muñeca acelerando progresivamente y regreso final a <code>HOME</code>.</li>
+            </ul>
+            <p style="font-size:11.5px; color:#86efac;">
+              <strong>Rangos usados:</strong> waist <code>120°</code>, shoulder <code>102°</code>, elbow <code>126°</code>, wrist <code>104°</code>, gripper <code>75°</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Actividad 15 · Validación Autónoma (<code>choreography --validate-only</code>)</span>
+        <span>10 / 12</span>
+      </div>
+      <template class="speaker-note">
+        Para el reto final escogimos Chipi Chipi Chapa Chapa a 147.7 BPM y diseñamos una coreografía de 62 segundos con 142 keyframes interpolados a 50 Hz. La gráfica superior muestra cómo participan las cinco articulaciones siempre dentro de límites seguros, iniciando y terminando en HOME. En la gráfica inferior verificamos las pausas expresivas en "amigos" y "contigo" con el efector horizontal a 0 grados, culminando entre los segundos 56 y 60 con la muñeca acelerando al ritmo del BOOOM final.
+      </template>
+    </section>
+
+    <!-- SLIDE 11: GUIA VIDEOS -->
+    <section class="slide" data-title="Evidencia en Simulación — Videos y Flujo CLI">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Evidencia Audiovisual y Flujo Compartido</div>
+          <h2>Demostraciones en Simulación RViz2 y Herramientas del Equipo</h2>
+        </div>
+        <div class="slide-num">Diapositiva 11 / 12</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card accent">
+            <h3>Video 1 — Actividades en RViz2 (<code>./grabar_demos_sim.sh video1</code>)</h3>
+            <ul>
+              <li><strong>Act. 4:</strong> barrido individual controlado de las 5 juntas regresando a <code>HOME</code>.</li>
+              <li><strong>Act. 7 y 8:</strong> transición por las 5 configuraciones en simultáneo y Config. 4 en modo secuencial.</li>
+              <li><strong>Act. 13:</strong> reproducción autónoma de las 8 poses desde <code>teach_repeat_poses.yaml</code>.</li>
+              <li><strong>Act. 14:</strong> trazado virtual en RViz2 de triángulo, cuadrado, círculo e iniciales <strong>A G</strong> sobre <code>/tcp_trajectory</code>.</li>
+            </ul>
+          </div>
+          <div class="card gold">
+            <h3>Video 2 — Coreografía Completa (<code>./grabar_demos_sim.sh video2</code>)</h3>
+            <ul>
+              <li>Cuenta regresiva y ejecución autónoma sin intervención manual durante los <strong>62.0 segundos</strong>.</li>
+              <li>Audio <code>CancionRob_tica.mp3</code> reproducido en sincronía con los movimientos en RViz2.</li>
+              <li>Ambos videos incluyen la <strong>introducción oficial de LabSIR</strong> requerida por la guía.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card blue">
+          <h3>Doble Flujo de Trabajo para el Equipo (Web Studio + CLI Aislado)</h3>
+          <p>
+            Además del <strong>Web Studio (puerto 5050)</strong> usado para diseñar interactivamente con forma de onda de audio, se implementó el diseñador por terminal <code>choreography_cli</code> y la edición independiente <code>lab5_shared</code> (con workspace aislado <code>.ws/</code> y <code>COLCON_IGNORE</code>) para trabajar por comandos sin servidor HTML.
+          </p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Preparación para Grabación · 100% Simulación</span>
+        <span>11 / 12</span>
+      </div>
+      <template class="speaker-note">
+        Para las entregas audiovisuales automatizamos toda la ejecución en simulación mediante el script grabar_demos_sim.sh: el Video 1 recorre ordenadamente el movimiento individual, simultáneo, secuencial, la repetición de las 8 poses YAML y el trazado 3D de las cuatro figuras en RViz2; mientras que el Video 2 ejecuta de principio a fin los 62 segundos de la coreografía sincronizada con audio, ambos encabezados por la intro oficial de LabSIR.
+      </template>
+    </section>
+
+    <!-- SLIDE 12: CONCLUSIONES -->
+    <section class="slide" data-title="Conclusiones Individuales y Referencias">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Cierre y Entregables</div>
+          <h2>Conclusiones Individuales y Referencias</h2>
+        </div>
+        <div class="slide-num">Diapositiva 12 / 12</div>
+      </div>
+      <div class="slide-body">
+        <div class="card accent">
+          <h3>Ariel Giovanni Cárdenas Santisteban · Grupo 5B</h3>
+          <p>
+            La integración de los modelos Bioloid y PX100 sobre ROS 2 Lyrical Luth permitió validar de extremo a extremo la cadena cinemática del manipulador en simulación antes de cualquier despliegue físico. La parametrización Denavit–Hartenberg estándar y el desacople analítico de la cinemática inversa alcanzaron errores geométricos inferiores a 0.001 mm respecto a los marcos TF de RViz2, mientras que las pruebas sinusoidales cuantificaron el incremento del RMSE (de 0.49° a 1.98°) al duplicar amplitud y frecuencia debido al muestreo discreto a 30 Hz.
+          </p>
+          <p style="margin-top:8px;">
+            Asimismo, trabajar sobre una arquitectura modular (URDF, controlador y nodos cinemáticos) con límites seguros en <code>safe_limits.yaml</code>, interpolación polinómica C¹/C², retorno automático a HOME, análisis FFT musical para la coreografía de 62 s y doble interfaz gráfica/CLI garantizó una operación reproducible, segura y libre de colisiones.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Referencias y Entregables en el Repositorio</h3>
+          <p style="font-size:12px;">
+            1. LabSIR UNAL — <code>Robotica_2026-II_PhantomX_Pincher_X100_ROS2_Lyrical</code> · <code>KIT_Phantom_X_Pincher_ROS2</code> · <code>3DModels_KIT_Phantom_Pincher_X100</code>.<br/>
+            2. Documentación completa en <code>README.md</code>, diagrama DH y plano de planta en <code>Plano_Lab5/</code>, gráficas en <code>results/</code> y código limpio sin <code>build/install/log</code>.
+          </p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Grupo 5B · ¡Muchas gracias!</span>
+        <span>12 / 12</span>
+      </div>
+      <template class="speaker-note">
+        Como conclusión general, validar todo el sistema en simulación sobre ROS 2 Lyrical Luth y RViz2 me permitió comprobar con rigor la cinemática directa e inversa por debajo de la milésima de milímetro, cuantificar el error dinámico en trayectorias sinusoidales y asegurar que todas las rutinas y la coreografía de 62 segundos respeten los límites del robot. Muchas gracias por su atención.
+      </template>
+    </section>
+  </div>
+
+  <div class="toolbar">
+    <div class="btn-group">
+      <button onclick="prevSlide()">← Anterior</button>
+      <button onclick="nextSlide()" class="primary">Siguiente →</button>
+      <span id="counter" style="margin-left:6px;">1 / 12</span>
+    </div>
+    <div class="btn-group">
+      <button onclick="toggleNotes()">Guion abajo (N)</button>
+      <button onclick="openPresenter()">Ventana Presentador (P)</button>
+      <button onclick="toggleFullscreen()">Pantalla Completa (F)</button>
+      <button onclick="window.print()">Exportar PDF (Ctrl+P)</button>
+    </div>
+  </div>
+</div>
+
+<div class="notes-drawer" id="notesDrawer">
+  <h4 id="notesTitle">Guion de diapositiva 1</h4>
+  <p id="notesText"></p>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const progressBar = document.getElementById('progressBar');
+  const counter = document.getElementById('counter');
+  const notesDrawer = document.getElementById('notesDrawer');
+  const notesTitle = document.getElementById('notesTitle');
+  const notesText = document.getElementById('notesText');
+  const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('lab05_deck') : null;
+  let idx = 0;
+
+  function getNote(i) {
+    const tpl = slides[i].querySelector('.speaker-note');
+    return tpl ? tpl.innerHTML.trim() : '';
+  }
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    const pct = ((idx + 1) / slides.length) * 100;
+    progressBar.style.width = pct + '%';
+    counter.textContent = (idx + 1) + ' / ' + slides.length;
+    notesTitle.textContent = 'Guion — ' + (slides[idx].dataset.title || ('Slide ' + (idx + 1)));
+    notesText.textContent = getNote(idx);
+    if (channel) {
+      channel.postMessage({
+        type: 'state',
+        idx,
+        total: slides.length,
+        title: slides[idx].dataset.title || '',
+        nextTitle: slides[idx + 1] ? slides[idx + 1].dataset.title : 'Fin de la presentacion',
+        note: getNote(idx),
+      });
+    }
+  }
+
+  function nextSlide() { if (idx < slides.length - 1) { idx++; render(); } }
+  function prevSlide() { if (idx > 0) { idx--; render(); } }
+  function toggleNotes() { notesDrawer.classList.toggle('open'); }
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  document.addEventListener('fullscreenchange', () => {
+    document.body.classList.toggle('fullscreen-clean', Boolean(document.fullscreenElement));
+  });
+
+  if (channel) {
+    channel.onmessage = (ev) => {
+      if (ev.data && ev.data.type === 'nav') {
+        if (ev.data.dir === 1) nextSlide();
+        if (ev.data.dir === -1) prevSlide();
+      } else if (ev.data && ev.data.type === 'hello') {
+        render();
+      }
+    };
+  }
+
+  function openPresenter() {
+    const w = window.open('', 'Lab05Presenter', 'width=680,height=520');
+    if (!w) { alert('Permite ventanas emergentes para abrir el Modo Presentador.'); return; }
+    w.document.open();
+    w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Presentador — Lab 05</title>
+    <style>
+      body{font-family:system-ui,sans-serif;background:#090f1d;color:#f1f5f9;margin:0;padding:18px;display:flex;flex-direction:column;height:100vh;box-sizing:border-box;gap:12px;}
+      .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:10px;}
+      .timer{font-size:24px;font-weight:800;color:#22c55e;font-variant-numeric:tabular-nums;}
+      .title{font-size:16px;font-weight:700;color:#eab308;}
+      .note{flex:1;overflow-y:auto;background:#111a2e;border:1px solid #334155;border-radius:10px;padding:16px;font-size:18px;line-height:1.6;}
+      .bot{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#94a3b8;}
+      button{background:#1e293b;color:#fff;border:1px solid #475569;border-radius:6px;padding:8px 14px;cursor:pointer;font-weight:700;}
+    </style></head><body>
+      <div class="top">
+        <div><div id="pSlide" style="font-size:12px;color:#94a3b8;">Slide 1</div><div class="title" id="pTitle">...</div></div>
+        <div class="timer" id="pTimer">00:00</div>
+      </div>
+      <div class="note" id="pNote">...</div>
+      <div class="bot">
+        <div id="pNext">Siguiente: ...</div>
+        <div><button id="bPrev">← Anterior</button> <button id="bNext">Siguiente →</button></div>
+      </div>
+      <script>
+        const ch = new BroadcastChannel('lab05_deck');
+        const t0 = Date.now();
+        setInterval(() => {
+          const s = Math.floor((Date.now() - t0)/1000);
+          document.getElementById('pTimer').textContent = String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+        }, 500);
+        ch.onmessage = (ev) => {
+          if (ev.data && ev.data.type === 'state') {
+            document.getElementById('pSlide').textContent = 'Diapositiva ' + (ev.data.idx + 1) + ' / ' + ev.data.total;
+            document.getElementById('pTitle').textContent = ev.data.title;
+            document.getElementById('pNote').textContent = ev.data.note;
+            document.getElementById('pNext').textContent = 'Siguiente: ' + ev.data.nextTitle;
+          }
+        };
+        document.getElementById('bPrev').onclick = () => ch.postMessage({type:'nav', dir:-1});
+        document.getElementById('bNext').onclick = () => ch.postMessage({type:'nav', dir:1});
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === ' ') ch.postMessage({type:'nav', dir:1});
+          if (e.key === 'ArrowLeft') ch.postMessage({type:'nav', dir:-1});
+        });
+        ch.postMessage({type:'hello'});
+      <\/script></body></html>`);
+    w.document.close();
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); nextSlide(); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); prevSlide(); }
+    else if (e.key.toLowerCase() === 'n') toggleNotes();
+    else if (e.key.toLowerCase() === 'f') toggleFullscreen();
+    else if (e.key.toLowerCase() === 'p') openPresenter();
+  });
+
+  render();
+</script>
+</body>
+</html>
