@@ -289,17 +289,10 @@ Todas las capturas de simulación, inspección CLI y `rqt_graph` fueron generada
 - [x] `./Resultados/inspeccion_cli.png` — Salida de consola de los comandos `ros2`.
 - [x] `./Resultados/rqt_graph.png` — Grafo de nodos y tópicos en `rqt_graph`.
 
-### 9.1 Videos demostrativos (Intro oficial LabSIR)
-*(Los archivos `.mp4` grabados se enlazan desde YouTube/Drive debido al límite de tamaño de archivo en GitHub).*
-
-<!-- Reemplazar VIDEO_ID_LAB4_PRES y VIDEO_ID_LAB4_DEMO con los enlaces finales de YouTube/Drive y descomentar:
-- **Video 1 — Presentación técnica (10 diapositivas):** https://www.youtube.com/watch?v=VIDEO_ID_LAB4_PRES
-- **Video 2 — Demostración en vivo sobre Turtlesim + `rqt_graph`:** https://www.youtube.com/watch?v=VIDEO_ID_LAB4_DEMO
--->
 
 ### 9.2 Video explicativo
 
-- **Estado:** *pendiente enlazar URL de YouTube/Drive tras subir el video.* <!-- PEGAR AQUÍ EL ENLACE DE YOUTUBE -->
+https://youtu.be/_mRIMWsLeuU
 
 Incluye:
 - Entorno en **ROS 2 Lyrical Luth** y decisiones técnicas (`turtlesim_msgs`, CycloneDDS y máquina de estados a 50 Hz).
