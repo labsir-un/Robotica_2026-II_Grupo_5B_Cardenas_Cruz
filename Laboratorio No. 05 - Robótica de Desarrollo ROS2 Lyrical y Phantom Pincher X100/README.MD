@@ -249,18 +249,7 @@ Para sincronizar la coreografía sobre **Opción 1 — *Chipi Chipi Chapa Chapa*
 
 ---
 
-## 9. Presentación, evidencias y videos demostrativos
-
-- **Presentación en Canva (10 diapositivas con notas del presentador):** [Ver presentación en Canva](https://www.canva.com/d/ffpCoz7NvjKhED_)
-- **Guion de exposición y captura:** [`presentacion/GUION_PRESENTACION_Y_GRABACION.md`](./presentacion/GUION_PRESENTACION_Y_GRABACION.md)
-- **Ejecutor automático de demos en simulación:** `./grabar_demos_sim.sh` (`launch`, `video1`, `video2`)
-
-### 9.1 Checklist de entrega
-- [x] Descripción de la solución y arquitectura en ROS 2 Lyrical Luth
-- [x] Diagrama de flujo y tabla DH / cinemática inversa analítica
-- [x] Código fuente limpio sin carpetas `build/`, `install/` ni `log/`
-- [x] Plano de planta (`Plano_Lab5/PincherX-100.jpg` y `diagrama_dh_dimensiones.png`)
-- [x] Gráficas en simulación (calibración, interpolación, trayectoria sinusoidal, trazado de figuras y coreografía)
+## 9. Video demostrativo
 
 https://youtu.be/uOB1kCYwi7M
 
@@ -287,4 +276,3 @@ https://youtu.be/uOB1kCYwi7M
 1. LabSIR UNAL. *PhantomX Pincher X100 con ROS 2 Lyrical*. https://github.com/labsir-un/Robotica_2026-II_PhantomX_Pincher_X100_ROS2_Lyrical
 2. LabSIR UNAL. *KIT Phantom X Pincher ROS 2*. https://github.com/labsir-un/KIT_Phantom_X_Pincher_ROS2
 3. LabSIR UNAL. *Modelos 3D KIT Phantom Pincher X100*. https://github.com/labsir-un/3DModels_KIT_Phantom_Pincher_X100
-4. Pacheco D., Mora J., Pinilla A. *Laboratorio 05 — Phantom Pincher X100 (referencia)*. https://github.com/dupachecor/Robotica-UNAL
